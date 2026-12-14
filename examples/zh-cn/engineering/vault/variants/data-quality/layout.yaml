@@ -10,10 +10,10 @@ theme:
   name_tracking: 4
   section_tracking: 4
   item_gap_pt: 10.6
-  bullet_gap_pt: 4.2
-font_size_pt: 10.6
-line_leading_em: 0.75
-section_gap_pt: 14.4
+  bullet_gap_pt: 6.2
+font_size_pt: 11.0
+line_leading_em: 0.85
+section_gap_pt: 16
 margin_mm: 18.2
 header_layout: split
 single_column: true
@@ -31,8 +31,8 @@ typography:
   title:
     zh_hans: LXGW 975 Hei SC 400W
     en: IBM Plex Sans
-    cjk_size_pt: 10.6
-    latin_size_pt: 10.9
+    cjk_size_pt: 11.0
+    latin_size_pt: 11.3
   subtitle:
     zh_hans: LXGW Neo XiHei Plus
     en: IBM Plex Sans
@@ -41,8 +41,8 @@ typography:
   bullet:
     zh_hans: LXGW Neo XiHei Plus
     en: IBM Plex Sans
-    cjk_size_pt: 10.2
-    latin_size_pt: 10.5
+    cjk_size_pt: 10.6
+    latin_size_pt: 10.9
   date:
     zh_hans: LXGW Neo XiHei Plus
     en: IBM Plex Sans

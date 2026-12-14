@@ -1,0 +1,55 @@
+template: industry-minimal
+cjk_region: zh-Hans
+theme:
+  style: modern
+  color: '#1C5C54'
+  heading: IBM Plex Sans
+  body: IBM Plex Sans
+  heading_cjk: LXGW 975 Hei SC 400W
+  body_cjk: LXGW Neo XiHei Plus
+  name_tracking: 4
+  section_tracking: 4
+  item_gap_pt: 10.6
+  bullet_gap_pt: 6.2
+font_size_pt: 10.6
+line_leading_em: 0.85
+section_gap_pt: 16
+margin_mm: 18.2
+header_layout: split
+single_column: true
+section_band: none
+typography:
+  name:
+    zh_hans: LXGW 975 Hei SC 400W
+    en: IBM Plex Sans
+    cjk_size_pt: 22.0
+    latin_size_pt: 18.5
+  section:
+    zh_hans: LXGW 975 Hei SC 400W
+    en: IBM Plex Sans
+    size_pt: 11.9
+  title:
+    zh_hans: LXGW 975 Hei SC 400W
+    en: IBM Plex Sans
+    cjk_size_pt: 10.6
+    latin_size_pt: 10.9
+  subtitle:
+    zh_hans: LXGW Neo XiHei Plus
+    en: IBM Plex Sans
+    cjk_size_pt: 10.2
+    latin_size_pt: 10.5
+  bullet:
+    zh_hans: LXGW Neo XiHei Plus
+    en: IBM Plex Sans
+    cjk_size_pt: 10.2
+    latin_size_pt: 10.5
+  date:
+    zh_hans: LXGW Neo XiHei Plus
+    en: IBM Plex Sans
+    cjk_size_pt: 9.6
+    latin_size_pt: 9.9
+  contact:
+    zh_hans: LXGW Neo XiHei Plus
+    en: IBM Plex Sans
+    cjk_size_pt: 9.6
+    latin_size_pt: 9.9
