@@ -17,11 +17,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/LIU423/FolioMCP-public.git"
+    "url": "https://github.com/LIU423/FolioMCP.git"
   },
-  "homepage": "https://github.com/LIU423/FolioMCP-public#readme",
+  "homepage": "https://github.com/LIU423/FolioMCP#readme",
   "bugs": {
-    "url": "https://github.com/LIU423/FolioMCP-public/issues"
+    "url": "https://github.com/LIU423/FolioMCP/issues"
   },
   "bin": { "folio-mcp": "dist/index.js" },
   "files": [
