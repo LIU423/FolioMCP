@@ -1,0 +1,111 @@
+name: Release FolioMCP
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build and smoke-test release artifacts without publishing'
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.1
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'pnpm'
+
+      - name: Verify tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          $pkg = (Get-Content package.json -Raw | ConvertFrom-Json)
+          if ($pkg.version -ne $tag) {
+            throw "Tag v$tag does not match package.json version $($pkg.version)."
+          }
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run test suite
+        run: pnpm test
+
+      - name: Build CLI and Studio UI
+        run: pnpm build
+
+      - name: Pack npm tarball and portable ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path release-artifacts -Force | Out-Null
+          pnpm kit release-artifacts/kit
+          $pkg = (Get-Content package.json -Raw | ConvertFrom-Json)
+          $safeName = $pkg.name.TrimStart('@').Replace('/', '-')
+          Copy-Item "release-artifacts/kit/$safeName-$($pkg.version).tgz" "release-artifacts/"
+          Copy-Item "release-artifacts/kit/$safeName-$($pkg.version)-local.zip" "release-artifacts/$safeName-v$($pkg.version)-portable.zip"
+          Copy-Item "release-artifacts/kit/$safeName-$($pkg.version)-local.zip.sha256" "release-artifacts/"
+          Get-ChildItem release-artifacts -File | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$h  $($_.Name)"
+          } | Set-Content release-artifacts/SHA256SUMS.txt -Encoding utf8
+
+      - name: Verify portable ZIP smoke test
+        shell: pwsh
+        run: |
+          $pkg = (Get-Content package.json -Raw | ConvertFrom-Json)
+          $safeName = $pkg.name.TrimStart('@').Replace('/', '-')
+          $zip = Resolve-Path "release-artifacts/kit/$safeName-$($pkg.version)-local.zip"
+          # Ensure Typst 0.15.1 is downloaded via FolioMCP's verified installer on a scratch vault
+          $scratch = Join-Path $env:RUNNER_TEMP 'typst-probe'
+          node dist/index.js demo $scratch
+          node dist/index.js render $scratch coastal-data-engineer
+          $typst = Join-Path $HOME '.folio-mcp/bin/typst.exe'
+          node tests/kit-smoke.mjs $zip $typst
+
+      - name: Publish to npm (tag push only, requires non-private package.json and NPM_TOKEN)
+        if: startsWith(github.ref, 'refs/tags/v') && env.NODE_AUTH_TOKEN != ''
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        shell: pwsh
+        run: |
+          $pkg = (Get-Content package.json -Raw | ConvertFrom-Json)
+          if ($pkg.private -eq $true) {
+            throw "Remove private: true and finalize available npm package name before publishing."
+          }
+          $tagFlag = if ($pkg.version -match '-') { '--tag', 'next' } else { @() }
+          npm publish --provenance --access public @tagFlag
+
+      - name: Create GitHub Release (tag push only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $ref = "${{ github.ref_name }}"
+          $pre = if ($ref -match '-') { '--prerelease' } else { @() }
+          $files = @(
+            (Get-ChildItem release-artifacts -Filter '*-portable.zip').FullName,
+            (Get-ChildItem release-artifacts -Filter '*.tgz').FullName,
+            (Resolve-Path release-artifacts/SHA256SUMS.txt).Path
+          )
+          gh release create $ref @files --title "FolioMCP $ref" --generate-notes @pre

@@ -1,0 +1,33 @@
+template: academic-cv
+theme:
+  style: journal-ruled
+  color: '#294170'
+  item_gap_pt: 10.8
+  bullet_gap_pt: 4.2
+font_size_pt: 10.8
+line_leading_em: 0.7
+section_gap_pt: 14.5
+margin_mm: 18.5
+header_layout: split
+typography:
+  name:
+    en: Source Serif 4
+    size_pt: 23
+  section:
+    en: Source Serif 4
+    size_pt: 11.8
+  title:
+    en: Source Sans 3
+    size_pt: 10.9
+  subtitle:
+    en: Source Sans 3
+    size_pt: 10.5
+  bullet:
+    en: Source Sans 3
+    size_pt: 10.6
+  date:
+    en: Source Sans 3
+    size_pt: 10.1
+  contact:
+    en: Source Sans 3
+    size_pt: 10.1

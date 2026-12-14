@@ -1,0 +1,180 @@
+slug: curatorial-assistant
+mode: industry_resume
+lang: en
+target:
+  org: Harborlight Museum of Art
+  role: Curatorial Assistant
+resume:
+  audience: professional
+  email: true
+sections:
+- id: education
+  kind: education
+  title: Education
+  items:
+  - id: edu-art-history
+    card_id: edu-art-history
+    title: B.A. in Art History
+    subtitle: West Bay College of Arts
+    date: 2018–2022
+    bullets:
+    - id: b1
+      text: 'Selected coursework: Museum Documentation, Exhibition Writing (chosen from six degree courses to align with collection cataloguing and label research).'
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: edu-art-history
+        claim: courses
+        subject: self
+        fingerprint: 2aef2c09501894798f1db05d4bd6de2354d617ac387df0fe0c5afde30456d2a8
+      - card: edu-art-history
+        claim: study
+        subject: self
+        fingerprint: 6f8c28970ae3e72d167b8d62999649d3d80944f39631a2738dcb62dffe879e64
+    - id: b2
+      text: 'Undergraduate Thesis — Domestic Objects in Contemporary Photography: examined how domestic objects shape photographic narratives through close visual analysis, exhibition catalogues, and selected artist interviews.'
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: edu-art-history
+        claim: degree-project
+        subject: self
+        fingerprint: 8842bbd0f2d940abd866859d4d6ea694c32818944b1c545a8eb688080e3cc3fa
+- id: experience
+  kind: experience
+  title: Collections & public programs
+  items:
+  - id: exp-collection
+    card_id: exp-collection
+    title: Collection Research Assistant
+    subtitle: Bay Archive Project
+    date: 2023–2024
+    bullets:
+    - id: b1
+      text: Cross-checked 32 object files against exhibition checklists and registrar records for a university museum study room, flagging factual discrepancies for curatorial review rather than making unapproved catalogue edits.
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-collection
+        claim: c1
+        subject: self
+        fingerprint: 36ccd4f956457a3840ceccb5651b44a5dc715d8a90408fb6f0f4d4186756bfec
+    - id: b2
+      text: Logged every discrepancy with an explicit source note and escalated uncertain entries to the supervising curator, separating verified corrections from open cataloging questions.
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-collection
+        claim: c1
+        subject: self
+        fingerprint: 36ccd4f956457a3840ceccb5651b44a5dc715d8a90408fb6f0f4d4186756bfec
+    - id: b3
+      text: Coordinated progress within a three-person review group using a shared status sheet (checked, follow-up, ready-for-review) alongside the museum collection database.
+      source_ref: raw/records.pdf#p2
+      fact_refs:
+      - card: exp-collection
+        claim: c2
+        subject: team
+        fingerprint: 6dea9e46fb89afab60d6afb5b3acee803db5051050d3766791e73fd3afeb87e1
+  - id: exp-program
+    card_id: exp-program
+    title: Public Programs Volunteer
+    subtitle: Open Gallery Sundays
+    date: 2022–2023
+    bullets:
+    - id: b1
+      text: Coordinated with the volunteer team to prepare accessible large-print handouts for monthly gallery conversations, supporting inclusive public programming.
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: exp-program
+        claim: my-role
+        subject: self
+        fingerprint: b24d364d4818d706e53f7a943d86538857149dd44b87c897eee5c6f0ef2c124d
+    - id: b2
+      text: Contributed to a volunteer-prepared one-page plain-language guide featuring optional prompts for first-time visitors (kept distinct from official curatorial interpretation statements).
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: exp-program
+        claim: c4
+        subject: team
+        fingerprint: c374876299ea4ab84488e62e6b2e0bfe33c1b9c6322942598533fa22df32e221
+- id: projects
+  kind: projects
+  title: Exhibition & archive projects
+  items:
+  - id: exp-labels
+    card_id: exp-labels
+    title: Tidal Memory
+    subtitle: Exhibition texts and bibliography
+    date: '2024'
+    bullets:
+    - id: b1
+      text: Compiled the exhibition bibliography and traced quotations and factual statements back to primary sources so curatorial staff could verify accuracy prior to publication.
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-labels
+        claim: my-role
+        subject: self
+        fingerprint: b81ffe6f636cebbc1d214a0db4f56ff88a1c7252e78492fa7b7c527bee749a44
+    - id: b2
+      text: Supported the editorial team preparing paired label drafts for eight works—shorter wall texts for the gallery and fuller entries for the online guide—with final wording subject to curator approval.
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-labels
+        claim: c3
+        subject: project
+        fingerprint: f34ffd18921a3fcb64721db16e9869ea2f5883898dc34e36f0b1c20ee80f7435
+  - id: exp-digital
+    card_id: exp-digital
+    title: Digital Image Description Pilot
+    subtitle: Art History Seminar Archive
+    date: '2023'
+    bullets:
+    - id: b1
+      text: Drafted concise image descriptions and normalized a controlled keyword set for assigned records in a three-student classroom pilot covering 46 seminar archive images.
+      source_ref: raw/records.pdf#p5
+      fact_refs:
+      - card: exp-digital
+        claim: c6
+        subject: self
+        fingerprint: dd0f4220bb58a470151a8da89223d02e0d876cdc563145b557ff4833ee845b08
+    - id: b2
+      text: Maintained clear metadata documentation for the seminar pilot, distinguishing classroom accessibility cataloging conventions from deployed museum collection services.
+      source_ref: raw/records.pdf#p5
+      fact_refs:
+      - card: exp-digital
+        claim: c6
+        subject: self
+        fingerprint: dd0f4220bb58a470151a8da89223d02e0d876cdc563145b557ff4833ee845b08
+- id: languages
+  kind: languages
+  title: Languages & curatorial skills
+  items:
+  - id: exp-language
+    card_id: exp-language
+    title: Mandarin and English
+    bullets:
+    - id: b1
+      text: Research reading, curatorial writing, and public visitor communication in both languages, with ongoing development of specialist art-history and museum-practice vocabulary.
+      source_ref: raw/portfolio.pdf#p2
+      fact_refs:
+      - card: exp-language
+        claim: portfolio
+        subject: self
+        fingerprint: 12593fde6b94ee9c1ed149b46a21052c3b8d2b584175966f16f0bdda36e53f68
+  - id: exp-collection-methods
+    card_id: exp-collection
+    title: Collection & Editorial Methods
+    bullets:
+    - id: b1
+      text: Object-file auditing, registrar checklist reconciliation, source-cited discrepancy logging, exhibition bibliography compilation, and image keyword normalization.
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-collection
+        claim: c1
+        subject: self
+        fingerprint: 36ccd4f956457a3840ceccb5651b44a5dc715d8a90408fb6f0f4d4186756bfec
+      - card: exp-labels
+        claim: my-role
+        subject: self
+        fingerprint: b81ffe6f636cebbc1d214a0db4f56ff88a1c7252e78492fa7b7c527bee749a44
+      - card: exp-digital
+        claim: c6
+        subject: self
+        fingerprint: dd0f4220bb58a470151a8da89223d02e0d876cdc563145b557ff4833ee845b08

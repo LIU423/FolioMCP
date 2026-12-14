@@ -1,0 +1,52 @@
+template: industry-minimal
+cjk_region: zh-Hans
+theme:
+  style: journal-ruled
+  color: '#823830'
+  heading: Source Serif 4
+  body: Source Sans 3
+  heading_cjk: LXGW WenKai
+  body_cjk: LXGW Neo ZhiSong Plus
+  name_tracking: 8
+  section_tracking: 6
+  item_gap_pt: 11.6
+  bullet_gap_pt: 4.5
+font_size_pt: 10.6
+line_leading_em: 0.76
+section_gap_pt: 15.0
+margin_mm: 18.5
+header_layout: split
+typography:
+  name:
+    zh_hans: LXGW WenKai
+    en: Source Serif 4
+    size_pt: 24.0
+  section:
+    zh_hans: LXGW WenKai
+    en: Source Serif 4
+    size_pt: 12.4
+  title:
+    zh_hans: Noto Serif SC
+    en: Source Serif 4
+    cjk_size_pt: 10.8
+    latin_size_pt: 11.0
+  subtitle:
+    zh_hans: LXGW Neo ZhiSong Plus
+    en: Source Sans 3
+    cjk_size_pt: 10.3
+    latin_size_pt: 10.5
+  bullet:
+    zh_hans: LXGW Neo ZhiSong Plus
+    en: Source Sans 3
+    cjk_size_pt: 10.3
+    latin_size_pt: 10.6
+  date:
+    zh_hans: LXGW Neo ZhiSong Plus
+    en: Source Sans 3
+    cjk_size_pt: 9.8
+    latin_size_pt: 10.0
+  contact:
+    zh_hans: LXGW Neo ZhiSong Plus
+    en: Source Sans 3
+    cjk_size_pt: 9.8
+    latin_size_pt: 10.0

@@ -1,0 +1,11 @@
+template: industry-minimal
+font_size_pt: 10.2
+line_leading_em: 0.58
+section_gap_pt: 9
+margin_mm: 14
+visibility:
+  projects/tidal/internal: false
+order:
+  sections: [experience, projects]
+  items:
+    projects: [protocol]

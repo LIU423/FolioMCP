@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="FolioMCP">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4faf7"/>
+      <stop offset="100%" stop-color="#dfeee7"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#114e3e"/>
+      <stop offset="100%" stop-color="#196450"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="84" height="84" rx="20" fill="url(#bg)" stroke="#bdd8cc" stroke-width="2"/>
+  <g transform="translate(20, 18) scale(1.62)">
+    <path fill="url(#ink)" d="M2 3h26l-5 6H9v16l-7 5z"/>
+    <path fill="#268269" d="M11 12h13l-5 6h-8zm0 9h6l-6 6z"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+template: industry-minimal
+theme:
+  style: modern
+  color: '#1C5C54'
+  heading: Source Sans 3
+  body: Source Sans 3
+  item_gap_pt: 10.8
+  bullet_gap_pt: 4.2
+font_size_pt: 10.6
+line_leading_em: 0.68
+section_gap_pt: 14.0
+margin_mm: 18.5
+header_layout: split
+single_column: true
+section_band: none
+typography:
+  name:
+    en: Source Sans 3
+    size_pt: 23
+  section:
+    en: Source Sans 3
+    size_pt: 11.6
+  title:
+    en: Source Sans 3
+    size_pt: 10.9
+  subtitle:
+    en: Source Sans 3
+    size_pt: 10.5
+  bullet:
+    en: Source Sans 3
+    size_pt: 10.5
+  date:
+    en: Source Sans 3
+    size_pt: 10.0
+  contact:
+    en: Source Sans 3
+    size_pt: 10.0

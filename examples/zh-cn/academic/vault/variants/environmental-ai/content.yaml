@@ -1,0 +1,300 @@
+slug: environmental-ai
+mode: academic_cv
+lang: zh
+target:
+  org: 北海气候信息研究所
+  role: 环境多模态 AI 博士项目
+sections:
+- id: education
+  kind: education
+  title: 教育背景
+  items:
+  - id: exp-msc
+    card_id: exp-msc
+    title: 长三角科技大学 · 数据科学硕士项目（授位证明待核实）
+    subtitle: 数据科学与科学计算方向
+    date: 2022.09 – 2024.06
+    bullets:
+    - id: b1
+      text: 精选研究生课程：统计学习、科学数据管理、信息检索（自 6 门研究生课程中挑选直接支撑多模态评估与科学数据管理的核心课）。
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: exp-msc
+        claim: courses
+        subject: self
+        fingerprint: 5982e68529b44c04c0093e0955b4b6429b68db1ca71726910860dd5642d39cfe
+      - card: exp-msc
+        claim: study
+        subject: self
+        fingerprint: 60436b4fd0c1682f3e2c9951ba04c2c86755b5ed24b150b855019a402edd7259
+    - id: b2
+      text: 研究课题《湿地变化检测中的有据描述生成》：建立区分影像直接可见特征与生态推论的标注规范，并与生态方向导师校核术语边界；修读记录已核，正式授位证明待补充核验。
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: exp-msc
+        claim: degree-project
+        subject: self
+        fingerprint: d62e8576df8d4629ac64d54be34b0952e4491632b7812b6922b6894e0673a6b9
+      - card: exp-msc
+        claim: study
+        subject: self
+        fingerprint: 60436b4fd0c1682f3e2c9951ba04c2c86755b5ed24b150b855019a402edd7259
+  - id: exp-bsc
+    card_id: exp-bsc
+    title: 宁江大学 · 应用数学学士
+    subtitle: 数学与统计学院
+    date: 2018.09 – 2022.06
+    bullets:
+    - id: b1
+      text: 核心数理课程：概率论、数值方法、实变函数与矩阵分析，为受控机器学习评估设计与统计误差分析奠定扎实数理基础。
+      source_ref: raw/education.pdf#p2
+      fact_refs:
+      - card: exp-bsc
+        claim: courses
+        subject: self
+        fingerprint: 1033030f9f0c92ed6082faf6c1327196f303d77df3a47e16ad61d7e9cc978dc8
+      - card: exp-bsc
+        claim: study
+        subject: self
+        fingerprint: e2a288f6dfd13118abcd9a0c95c9323aa02b53bed14eafd0133aa060064f0e9e
+    - id: b2
+      text: 本科毕业论文《海岸水边线观测数据的插值比较》：在海岸线时间序列上系统对比多类插值方法，量化缺失记录对估计器误差上限的影响并沉淀可复现分析脚本。
+      source_ref: raw/education.pdf#p2
+      fact_refs:
+      - card: exp-bsc
+        claim: degree-project
+        subject: self
+        fingerprint: 82778bb852fc6171d3af40c58268611b6c03a3f4decc0c6ed328b51104726b1f
+- id: research
+  kind: research
+  title: 研究经历
+  items:
+  - id: exp-coastal-eval
+    card_id: exp-coastal-eval
+    title: 海岸图像-文本模型公平评估协议
+    subtitle: Protocol v1.2 · 站点分组共享基准
+    date: 2024 – 2026
+    bullets:
+    - id: b1
+      text: 设计覆盖 12 个海岸监测站点、共 4,800 对图像-文本样本的统一站点分组评估协议，确保 6 个基线模型在完全一致条件下公平比较。
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-coastal-eval
+        claim: claim-shared-split
+        subject: self
+        fingerprint: 8c7c8146bff6d79f0b047399db9e5583caa8684beabc38fe32e21fbd2f2812b9
+    - id: b2
+      text: 按监测站点分组预先冻结 70% / 15% / 15% 训练/验证/测试划分，720 对留出测试样本严格隔离于提示词与阈值调优之外，并补充站点级方差统计以揭示跨站点泛化退化。
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-coastal-eval
+        claim: claim-shared-split
+        subject: self
+        fingerprint: 8c7c8146bff6d79f0b047399db9e5583caa8684beabc38fe32e21fbd2f2812b9
+    - id: b3
+      text: 于 2026 年 5 月 18 日完成发布检查清单，交付全部 4,800 条样本的 校验和划分清单、单命令评测入口、6 份基线配置文件以及分站点与分类别误差评测表。
+      source_ref: raw/records.pdf#p2
+      fact_refs:
+      - card: exp-coastal-eval
+        claim: claim-reproducibility
+        subject: project
+        fingerprint: e45ba8610f1d88e3c3e837bddbb35f1f02ce2126716567d664e53e31971baceb
+  - id: exp-wetland-vlm
+    card_id: exp-wetland-vlm
+    title: 湿地变化描述的证据可追溯分析
+    subtitle: 标注手册 v2.1 · 视觉依据归因
+    date: 2023 – 2025
+    bullets:
+    - id: b1
+      text: 编写《标注手册 v2.1》，界定四类显式证据标签（可见水体范围、植被空间格局、人工构筑物、无依据生态推论），系统分离遥感影像可见线索与生态猜测。
+      source_ref: raw/portfolio.pdf#p1
+      fact_refs:
+      - card: exp-wetland-vlm
+        claim: portfolio
+        subject: self
+        fingerprint: 4e28dc467d4bb38d7259e7d5e35c455c8440a923cb754d0d7e8d4dfc04d1bac8
+      - card: exp-wetland-vlm
+        claim: claim-annotation-guide
+        subject: project
+        fingerprint: 46c68be02f17dc1cbdbdcee3d577badc30d8525dc0160dd2e2a1fd0864448f54
+    - id: b2
+      text: 组织 1,200 张湿地影像定性误差审查，其中 240 张重叠样本采用两名标注员独立复核并逐条记录分歧裁定结论，归纳季节反光、边界模糊与生态臆测三类典型误差成因。
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-wetland-vlm
+        claim: claim-annotation-guide
+        subject: project
+        fingerprint: 46c68be02f17dc1cbdbdcee3d577badc30d8525dc0160dd2e2a1fd0864448f54
+  - id: exp-model-training
+    card_id: exp-model-training
+    title: 多光谱遥感图像适应研究
+    subtitle: 联合评估与论文撰稿
+    date: 2024 – 2025
+    bullets:
+    - id: b1
+      text: 主导数据集策展、站点分组评估设计、留出测试集定量误差分析及论文初稿撰写，确保实验对照严格遵循共享比较协议。
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: exp-model-training
+        claim: my-role
+        subject: self
+        fingerprint: 8e9962393ac4b19073a891085744ec2dbb6527e75c44d020e9bfbb369737c00e
+    - id: b2
+      text: 与合作者陈启明协同推进：陈启明负责模型架构实现，并在共享算力集群上完成全部 18 组训练配置运行，明确区分评估设计与模型训练分工归属。
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: exp-model-training
+        claim: claim-coauthor-training
+        subject: team
+        fingerprint: a9b7f2ee49ea2b9072b8f338fbcaae6bb2664df8865d23162156d976eab623cf
+- id: publications
+  kind: publications
+  title: 研究手稿
+  items:
+  - id: exp-preprint
+    card_id: exp-preprint
+    title: 面向海岸生境分类的多模态证据评估
+    date: '2026'
+    publication:
+      authors:
+      - 苏致远
+      - 陈启明
+      status: preprint
+      venue: 环境多模态基准预印本手稿
+      highlight_author: 苏致远
+    bullets:
+    - id: b1
+      text: 系统提出面向海岸监测影像与文本描述的站点分组评估协议与证据归因错误分类，当前处于预印本阶段（尚未经同行评审正式录用）。
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: exp-preprint
+        claim: manuscript
+        subject: team
+        fingerprint: 18d80d837bcfb0e60d5f0f055c854f232ce8d786334d24b13d9bb94c505fbb4c
+      - card: exp-coastal-eval
+        claim: claim-shared-split
+        subject: self
+        fingerprint: 8c7c8146bff6d79f0b047399db9e5583caa8684beabc38fe32e21fbd2f2812b9
+- id: talks
+  kind: talks
+  title: 学术研讨汇报
+  items:
+  - id: exp-talk-2025
+    card_id: exp-talks
+    title: 面向遥感图文评测的站点隔离切分与证据可追溯协议
+    subtitle: 华东环境数据科学青年研讨会 · 口头汇报
+    date: '2025.11'
+    bullets:
+    - id: b1
+      text: 分享站点分组防泄漏划分原则、典型视觉误判案例及开源复现脚本设计，与多校环境遥感研究者交流公平评测实践。
+      source_ref: raw/portfolio.pdf#p3
+      fact_refs:
+      - card: exp-talks
+        claim: talk-2025
+        subject: self
+        fingerprint: 5d0844beb4d40d28e9b55ecd739f8be5788260d3dc9b83321595fdcf755820cb
+      - card: exp-coastal-eval
+        claim: claim-reproducibility
+        subject: project
+        fingerprint: e45ba8610f1d88e3c3e837bddbb35f1f02ce2126716567d664e53e31971baceb
+  - id: exp-talk-2024
+    card_id: exp-talks
+    title: 区分可见证据与生态推论：标注手册迭代经验
+    subtitle: 长三角科技大学交叉学科讨论班 · 专题分享
+    date: '2024.10'
+    bullets:
+    - id: b1
+      text: 汇报《标注手册 v2.1》从初版到双人裁定流程的修订过程，讨论如何降低标注者对不可见生态因果的主观过度推断。
+      source_ref: raw/portfolio.pdf#p3
+      fact_refs:
+      - card: exp-talks
+        claim: talk-2024
+        subject: self
+        fingerprint: 09d313e3d045ec760f22445ff65f135b247e4135993db7d0bde03713ff1cb5d9
+      - card: exp-wetland-vlm
+        claim: portfolio
+        subject: self
+        fingerprint: 4e28dc467d4bb38d7259e7d5e35c455c8440a923cb754d0d7e8d4dfc04d1bac8
+- id: artifacts
+  kind: projects
+  title: 开放基准归档与数据规范
+  items:
+  - id: exp-bench-archive
+    card_id: exp-service
+    title: 海岸多模态评估基准归档包（v1.2）
+    subtitle: 数据字典、哈希切分与评测脚本
+    date: 2025 – 2026
+    bullets:
+    - id: b1
+      text: 整理全部 4,800 对样本的元字段字典、校验和站点切分清单与单命令评测入口，便于外部研究团队在一致配置下独立核验 6 组基线得分。
+      source_ref: raw/portfolio.pdf#p2
+      fact_refs:
+      - card: exp-service
+        claim: artifact
+        subject: self
+        fingerprint: eb3783741c6221ecc46cc434d257e3ef635e09bc848fd318807a66ceeed02933
+      - card: exp-coastal-eval
+        claim: claim-reproducibility
+        subject: project
+        fingerprint: e45ba8610f1d88e3c3e837bddbb35f1f02ce2126716567d664e53e31971baceb
+    - id: b2
+      text: 同步沉淀双人标注分歧裁定日志范式与误差分类表，支持按站点与按生境类别定位模型脆弱区段。
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-wetland-vlm
+        claim: claim-annotation-guide
+        subject: project
+        fingerprint: 46c68be02f17dc1cbdbdcee3d577badc30d8525dc0160dd2e2a1fd0864448f54
+      - card: exp-coastal-eval
+        claim: claim-reproducibility
+        subject: project
+        fingerprint: e45ba8610f1d88e3c3e837bddbb35f1f02ce2126716567d664e53e31971baceb
+- id: methods
+  kind: skills
+  title: 科研方法、工具与学术服务
+  items:
+  - id: exp-tools
+    card_id: exp-service
+    title: 评测方法与工程工具
+    bullets:
+    - id: b1
+      text: 常用工具：Python、PyTorch（推理与评测脚本）、scikit-learn、GDAL/Rasterio、NumPy/Pandas；擅长站点分组验证、误差归因与可复现评测流水线搭建。
+      source_ref: raw/portfolio.pdf#p2
+      fact_refs:
+      - card: exp-service
+        claim: tools
+        subject: self
+        fingerprint: 1612414c1e2173fa47ea654683d7293c49525f5fcf59e167e79661673ec6aea7
+    - id: b2
+      text: 复现规范：哈希校验锁定数据划分、双人独立复核裁定记录、跨基线统一候选标签与随机种子。
+      source_ref: raw/records.pdf#p2
+      fact_refs:
+      - card: exp-coastal-eval
+        claim: claim-reproducibility
+        subject: project
+        fingerprint: e45ba8610f1d88e3c3e837bddbb35f1f02ce2126716567d664e53e31971baceb
+      - card: exp-wetland-vlm
+        claim: claim-annotation-guide
+        subject: project
+        fingerprint: 46c68be02f17dc1cbdbdcee3d577badc30d8525dc0160dd2e2a1fd0864448f54
+  - id: exp-service-item
+    card_id: exp-service
+    title: 开放数据文档与教学协助
+    date: 2024 – 2025
+    bullets:
+    - id: b1
+      text: 协助课题组整理海岸开放基准数据集说明文档与元字段字典，并担任本科生遥感机器学习研讨班论文导读助教，指导 14 名同学完成基线复现作业。
+      source_ref: raw/portfolio.pdf#p3
+      fact_refs:
+      - card: exp-service
+        claim: service
+        subject: self
+        fingerprint: 67e61bbf74ff0d423312efb458688b79477b3c8de9bddce70fa8e6e7fc91132b
+    - id: b2
+      text: 语言与交流：中文母语，英语具备学术文献研读、实验方法撰稿与跨机构研讨会口头报告能力。
+      source_ref: raw/portfolio.pdf#p3
+      fact_refs:
+      - card: exp-service
+        claim: languages
+        subject: self
+        fingerprint: 90ca889a4d0349687721dd27b414b872aa1ef64e4b6167234e3e315ff08f998c

@@ -1,0 +1,176 @@
+slug: curatorial-assistant
+mode: industry_resume
+lang: zh
+target:
+  org: 海光美术馆
+  role: 策展助理
+resume:
+  audience: professional
+  email: true
+sections:
+- id: education
+  kind: education
+  title: 教育背景
+  items:
+  - id: edu-art-history
+    card_id: edu-art-history
+    title: 华东艺术学院
+    subtitle: 艺术史 · 文学学士
+    date: 2018.09 – 2022.06
+    bullets:
+    - id: b1
+      text: 精选主修课程：博物馆藏品编目、展览叙事与文本写作（从 6 门专业课中挑出紧扣藏品整理与展签写作的核心课）。
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: edu-art-history
+        claim: courses
+        subject: self
+        fingerprint: 38f16950f9c3e290249489b4d6c19ee965a4edfdea2840e6fe8907153df139a1
+      - card: edu-art-history
+        claim: study
+        subject: self
+        fingerprint: f7fe1e67c3910e5010cb8e75416adb937d02fb69cfcf9f49c260f3127155a134
+    - id: b2
+      text: 本科毕业论文《当代摄影中的日常器物叙事》：综合视觉细读、历年展览画册与访谈文献，系统剖析器物在摄影展陈中的叙事结构。
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: edu-art-history
+        claim: degree-project
+        subject: self
+        fingerprint: fd495d53fbca27eab010698e45f4dd6a688369e748e1820dc644e1927eecfd35
+- id: experience
+  kind: experience
+  title: 馆藏与公共教育经历
+  items:
+  - id: exp-collection
+    card_id: exp-collection
+    title: 藏品研究助理
+    subtitle: 海湾典藏档案项目（高校美术馆研习室）
+    date: 2023.03 – 2024.06
+    bullets:
+    - id: b1
+      text: 逐份核对 32 份藏品纸质档案与布展清单、登记簿记录，核查年代、媒材与来源信息并标明差异，不擅自改动馆藏正式目录。
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-collection
+        claim: c1
+        subject: self
+        fingerprint: cafa2c8d9d5485b3f62349b3073480e7a4b7f40a4ffc384e3ff529701b2295e0
+    - id: b2
+      text: 将每项字段差异附原始页码与文献出处分类造册，区分“可据原件更正”与“待进一步查证”两类清单提交主管策展人复核。
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-collection
+        claim: c1
+        subject: self
+        fingerprint: cafa2c8d9d5485b3f62349b3073480e7a4b7f40a4ffc384e3ff529701b2295e0
+    - id: b3
+      text: 在三人复核小组内以共享进度表（已核对 / 待跟进 / 待审定）衔接馆藏数据库编号，保持跨人交接透明与记录可追溯。
+      source_ref: raw/records.pdf#p2
+      fact_refs:
+      - card: exp-collection
+        claim: c2
+        subject: team
+        fingerprint: 571fd4bcc9ed841de2ac5ab92eaf1fc1d0f063058e239c871958b3ab326ac7b1
+  - id: exp-program
+    card_id: exp-program
+    title: 公共教育项目志愿者
+    subtitle: 周日开放画廊
+    date: 2022.09 – 2023.08
+    bullets:
+    - id: b1
+      text: 协同志愿团队编写月度主题导览大字版手册，兼顾年长与视力不便观众的现场阅读需求，支持无障碍公共教育活动开展。
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: exp-program
+        claim: my-role
+        subject: self
+        fingerprint: eb05339c3777ec5551975eb289b953fd3f4fb9599059604db0418c16da3a2fab
+    - id: b2
+      text: 参与撰稿面向初次观展观众的一页通俗导览折页（附作品观察引导提示），在体例与署名上严格区分于馆方官方策展阐释。
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: exp-program
+        claim: c4
+        subject: team
+        fingerprint: cba9c9f3acca1c3e97633f80e8fe85e127fe0237de4897575b02db93e6089787
+- id: projects
+  kind: projects
+  title: 展陈文本与图库项目
+  items:
+  - id: exp-labels
+    card_id: exp-labels
+    title: 《潮汐记忆》特展文本与书目整理
+    subtitle: 文献溯源与展签初稿
+    date: 2024.01 – 2024.05
+    bullets:
+    - id: b1
+      text: 独立编纂特展参考文献目录，并将展签引文与史实陈述逐条回溯至原始典籍，协助策展团队在图录与墙签出版前完成事实核查。
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-labels
+        claim: my-role
+        subject: self
+        fingerprint: 09585cdc89476a6ddc5a3a7a27da819c60852c7dcc457e6fa59dd16ca9c0aef9
+    - id: b2
+      text: 配合编辑小组为 8 件核心展品起草“展厅精简墙签 + 线上导览详版”双版本初稿，统一体例并交由主管策展人审定终稿。
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-labels
+        claim: c3
+        subject: project
+        fingerprint: 8f6aa2dde692d71a33fd88ae6736a89c94833e72c7d50df425c9c1f4fea07676
+  - id: exp-digital
+    card_id: exp-digital
+    title: 数字图像描述试点
+    subtitle: 艺术史研讨班图库
+    date: 2023.05 – 2023.10
+    bullets:
+    - id: b1
+      text: 在三人课堂试点（共 46 张研讨班教学影像）中为分管记录撰写简明图像描述并规范受控关键词表，提升教学图库检索一致性。
+      source_ref: raw/records.pdf#p5
+      fact_refs:
+      - card: exp-digital
+        claim: c6
+        subject: self
+        fingerprint: 248f9afcf74d292f19af1165b5785c389f346de20c9f902eb42242326a1ae5c6
+    - id: b2
+      text: 同步整理试点元数据字段填写说明，明确界定课堂无障碍编目练习规范与正式博物馆藏品检索系统的边界。
+      source_ref: raw/records.pdf#p5
+      fact_refs:
+      - card: exp-digital
+        claim: c6
+        subject: self
+        fingerprint: 248f9afcf74d292f19af1165b5785c389f346de20c9f902eb42242326a1ae5c6
+- id: skills
+  kind: skills
+  title: 语言与编目技能
+  items:
+  - id: exp-language
+    card_id: exp-language
+    title: 双语研究与专业实务
+    bullets:
+    - id: b1
+      text: 语言能力：中文母语、英语专业读写，胜任艺术史外文文献研读、展签双语起草与公共导览沟通。
+      source_ref: raw/portfolio.pdf#p2
+      fact_refs:
+      - card: exp-language
+        claim: portfolio
+        subject: self
+        fingerprint: d5687cc27daddd8d1c3644ec50b7a66bf33d44ddb0f736d76d4a828081647f2f
+    - id: b2
+      text: 编目方法：藏品档案稽核、登记簿对账、附出处差异台账、展览书目编纂及受控关键词规范整理。
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-collection
+        claim: c1
+        subject: self
+        fingerprint: cafa2c8d9d5485b3f62349b3073480e7a4b7f40a4ffc384e3ff529701b2295e0
+      - card: exp-labels
+        claim: my-role
+        subject: self
+        fingerprint: 09585cdc89476a6ddc5a3a7a27da819c60852c7dcc457e6fa59dd16ca9c0aef9
+      - card: exp-digital
+        claim: c6
+        subject: self
+        fingerprint: 248f9afcf74d292f19af1165b5785c389f346de20c9f902eb42242326a1ae5c6

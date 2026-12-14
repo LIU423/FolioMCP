@@ -1,0 +1,33 @@
+template: industry-minimal
+theme:
+  style: journal-ruled
+  color: '#823830'
+  item_gap_pt: 10.5
+  bullet_gap_pt: 4.0
+font_size_pt: 10.5
+line_leading_em: 0.67
+section_gap_pt: 13.5
+margin_mm: 17
+header_layout: split
+typography:
+  name:
+    en: Source Serif 4
+    size_pt: 23
+  section:
+    en: Source Serif 4
+    size_pt: 11.8
+  title:
+    en: Source Sans 3
+    size_pt: 10.8
+  subtitle:
+    en: Source Sans 3
+    size_pt: 10.4
+  bullet:
+    en: Source Sans 3
+    size_pt: 10.4
+  date:
+    en: Source Sans 3
+    size_pt: 10.0
+  contact:
+    en: Source Sans 3
+    size_pt: 10.0

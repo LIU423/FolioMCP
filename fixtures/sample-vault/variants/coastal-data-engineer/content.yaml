@@ -1,0 +1,63 @@
+slug: coastal-data-engineer
+mode: industry_resume
+lang: en
+target:
+  org: Northbank Signal Lab
+  role: Coastal Data Engineer
+sections:
+  - id: education
+    title: Education
+    kind: education
+    items:
+      - id: msc
+        card_id: edu-estuary
+        title: MSc in Hydroinformatics · Meridian Estuary Institute
+        date: '2022.09 – 2024.06'
+        bullets: []
+  - id: experience
+    title: Experience
+    kind: experience
+    items:
+      - id: marshline
+        card_id: exp-marshline
+        title: Research Engineer · Marshline Observatory
+        date: '2024.07 – 2026.09'
+        bullets:
+          - id: replay
+            text: Built replay tests for missing packets, late arrivals, and timestamp drift in a simulated sensor feed.
+          - id: triage
+            text: Added runbook checks that separated data quality issues from replay configuration errors.
+  - id: projects
+    title: Selected Projects
+    kind: projects
+    items:
+      - id: tidal
+        card_id: proj-tidal
+        title: Tidal Sensor Replay Kit
+        date: '2025.04 – 2026.07'
+        bullets:
+          - id: scenarios
+            text: The replay protocol tests packet loss and timestamp drift.
+            fact_refs:
+              - card: proj-tidal
+                claim: replay-cases
+                subject: project
+                fingerprint: 80e28641799994e06e296023392997fe07519e993eb5b81f39120d73dcf6a33b
+            source_ref: raw/papers/tidal-notes.pdf#p1
+          - id: internal
+            text: Maintained a checklist for reviewing the synthetic scenario labels.
+      - id: protocol
+        card_id: pub-tidal-notes
+        title: Auditable Replay Protocol
+        date: '2026.08'
+        bullets:
+          - id: notes
+            text: Documented how to trace a replay result back to its source observations and configuration.
+            source_ref: raw/papers/tidal-notes.pdf#p1
+  - id: skills
+    title: Skills
+    kind: skills
+    items:
+      - id: tools
+        title: Python · SQL · Git · time-series validation
+        bullets: []

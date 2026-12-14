@@ -1,0 +1,90 @@
+{
+  "name": "@liu423/folio-mcp",
+  "version": "0.1.0",
+  "description": "Local-first MCP server and Typst Studio for evidence-backed, role-tailored résumés and academic CVs.",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "resume",
+    "cv",
+    "typst",
+    "local-first"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LIU423/FolioMCP-public.git"
+  },
+  "homepage": "https://github.com/LIU423/FolioMCP-public#readme",
+  "bugs": {
+    "url": "https://github.com/LIU423/FolioMCP-public/issues"
+  },
+  "bin": { "folio-mcp": "dist/index.js" },
+  "files": [
+    "LICENSE",
+    "dist/",
+    "plugin/SKILL.md",
+    "plugin/QUICKSTART.md",
+    "plugin/START.md",
+    "plugin/granite.cjs",
+    "fixtures/sample-vault/cards/edu-estuary.md",
+    "fixtures/sample-vault/cards/exp-marshline.md",
+    "fixtures/sample-vault/cards/proj-tidal.md",
+    "fixtures/sample-vault/cards/pub-tidal-notes.md",
+    "fixtures/sample-vault/profile.yaml",
+    "fixtures/sample-vault/raw/papers/tidal-notes.pdf",
+    "fixtures/sample-vault/variants/coastal-data-engineer/content.yaml",
+    "fixtures/sample-vault/variants/coastal-data-engineer/layout.yaml",
+    "fixtures/sample-vault/variants/estuary-research-cv/content.yaml",
+    "templates/_anchors.typ",
+    "templates/_roles.typ",
+    "templates/_i18n.typ",
+    "templates/_resume.typ",
+    "templates/_styled.typ",
+    "templates/_sections.typ",
+    "templates/_telemetry.typ",
+    "templates/academic-cv.typ",
+    "templates/industry-minimal.typ"
+  ],
+  "packageManager": "pnpm@10.34.1",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "prepack": "pnpm build",
+    "kit": "node plugin/build-kit.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "pnpm typecheck && tsup && vite build --config ui/vite.config.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "chokidar": "^6.0.0",
+    "mammoth": "^1.13.0",
+    "unpdf": "^2.2.3",
+    "ws": "^8.23.1",
+    "yaml": "^2.8.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "fflate": "^0.8.3",
+    "js-tiktoken": "^1.0.21",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^4.1.12"
+  }
+}

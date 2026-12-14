@@ -1,0 +1,224 @@
+slug: general-draft
+mode: industry_resume
+lang: zh
+target:
+  org: 通用求职底稿
+  role: Information Systems 应届毕业生
+resume:
+  audience: professional
+  email: true
+sections:
+- id: education
+  kind: education
+  title: 教育背景
+  items:
+  - id: edu-06
+    card_id: edu-06
+    title: North Shore State University（北岸州立大学）
+    subtitle: B.S. in Information Systems · Boston, MA
+    date: 2021.09 – 2025.05
+    bullets:
+    - id: b1
+      text: 修读课程（全部 7 门）：Database Systems（数据库系统）、Software Testing（软件测试）、Distributed Systems（分布式系统）、Applied Statistics（应用统计）、Managerial Accounting（管理会计）、Consumer Behavior（消费者行为）、Business Communication（商务沟通）。
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: edu-06
+        claim: courses
+        subject: self
+        fingerprint: 82f0eee33794ea7004cabf619fce7903c069fa7a928df434b4ca99741c73c98b
+      - card: edu-06
+        claim: study
+        subject: self
+        fingerprint: 78a726955ede04f701328e32e8c929c5515b9680dfa512815d5aef47867a8350
+    - id: b2
+      text: 毕业设计：Late-Arriving Events Replay Lab —— 基于合成数据搭建的课程测试练习项目，对比事件时间与入库时间。
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: edu-06
+        claim: degree-project
+        subject: self
+        fingerprint: 3dffc1e6dfc98f522f657f5bdbfd71443479d9bd5f370d2eb3c5155b85fb9964
+- id: experience
+  kind: experience
+  title: 实习与校园经历
+  items:
+  - id: exp-01
+    card_id: exp-01
+    title: 数据分析质量实习生 · Analytics Data Quality Intern
+    subtitle: Harborview Metrics Lab · Boston, MA
+    date: 2024.06 – 2024.12
+    bullets:
+    - id: b1
+      text: 在 checks/activity_quality.sql 中面向 4 张核心表编写 18 条命名 SQL 断言，覆盖唯一性、非空、时序单调性与外键参照完整性，逐条绑定显式报错信息并整理交接清单。
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-01
+        claim: claim-01
+        subject: self
+        fingerprint: 74c9db89d05d8f106ad7d39e4429cbd05ec0d125707b7e5cc275e8d438e34b02
+    - id: b2
+      text: 在共享 GitHub Actions 流水线新增 PR 级 CI 校验任务：安装 pytest 依赖、按变更表触发断言并在失败时阻断合并，输出按表分组运行摘要。
+      source_ref: raw/records.pdf#p2
+      fact_refs:
+      - card: exp-01
+        claim: claim-02
+        subject: self
+        fingerprint: 28e049b98d2656da81dd2b78aaa35f611162550f94cc3da7d43954cc32561f1d
+    - id: b3
+      text: 起草四字段故障复盘模板（owner、affected tables、detection signal、next action），获团队采纳并在两次跨时区数据异常复盘中落地。
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-01
+        claim: my-role
+        subject: self
+        fingerprint: d4b32353f02bd219690234711ce00db3b562a71f934ddc5c42e267f9684b5c2a
+      - card: exp-01
+        claim: claim-03
+        subject: team
+        fingerprint: fbed654924755ac317777c18442d297f37c40b4ff8089843308317471e651bf1
+  - id: exp-05
+    card_id: exp-05
+    title: 科研助理 · Research Assistant
+    subtitle: Urban Mobility Data Group · Boston, MA
+    date: 2023.09 – 2024.05
+    bullets:
+    - id: b1
+      text: 在建模前清洗多源英文问卷与传感器导出文件，系统排查并隔离跨批次时间戳时区偏移与字段缺失问题。
+      source_ref: raw/portfolio.pdf#p3
+      fact_refs:
+      - card: exp-05
+        claim: portfolio
+        subject: self
+        fingerprint: 2524dfcaf74c86b4938b8bbf4c53f810b844b4088ac42925b21cebb566d6c532
+    - id: b2
+      text: 编写逐步清洗说明与字段映射审计表，方便研究成员复核清洗逻辑并将异常记录回溯至原始 CSV 文件。
+      source_ref: raw/portfolio.pdf#p3
+      fact_refs:
+      - card: exp-05
+        claim: portfolio
+        subject: self
+        fingerprint: 2524dfcaf74c86b4938b8bbf4c53f810b844b4088ac42925b21cebb566d6c532
+  - id: exp-08
+    card_id: exp-08
+    title: 朋辈辅导员 · Peer Tutor
+    subtitle: Campus Writing Center
+    date: 2022.01 – 2023.05
+    bullets:
+    - id: b1
+      text: 每周值班答疑，协助本科生梳理英文分析报告中的论据组织、修改表述不清的段落与逻辑顺序。
+      source_ref: raw/portfolio.pdf#p5
+      fact_refs:
+      - card: exp-08
+        claim: activity
+        subject: self
+        fingerprint: 443f38af677405a42375a611834587f984a1b6f0211939a5f22ef3dd96cffeb2
+    - id: b2
+      text: 跨专业审阅学生英文初稿，围绕段落衔接、证据支撑与论证结构提出书面修改建议。
+      source_ref: raw/portfolio.pdf#p5
+      fact_refs:
+      - card: exp-08
+        claim: activity
+        subject: self
+        fingerprint: 443f38af677405a42375a611834587f984a1b6f0211939a5f22ef3dd96cffeb2
+- id: projects
+  kind: projects
+  title: 项目经历
+  items:
+  - id: proj-02
+    card_id: proj-02
+    title: Late-Arriving Events Replay Lab
+    subtitle: Information Systems Capstone
+    date: 2025.01 – 2025.04
+    bullets:
+    - id: b1
+      text: 搭建测试夹具并记录输入样例、预期结果与假设前提。
+      source_ref: raw/portfolio.pdf#p1
+      fact_refs:
+      - card: proj-02
+        claim: portfolio
+        subject: self
+        fingerprint: cd72f74aa28dc6ba68b1b133fdba032c71c83ed5fdd2f5c155c3e9053a68bbc3
+      - card: edu-06
+        claim: degree-project
+        subject: self
+        fingerprint: 3dffc1e6dfc98f522f657f5bdbfd71443479d9bd5f370d2eb3c5155b85fb9964
+    - id: b2
+      text: 回归测试覆盖 late arrivals、duplicate IDs 与 ordering drift 等合成样例。
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: proj-02
+        claim: claim-04
+        subject: project
+        fingerprint: 31f203fc264712039e5bf47c5cec8d8e1125136ffdf94d6667fb23b90f3637af
+  - id: proj-03
+    card_id: proj-03
+    title: Airflow Data Freshness Pipeline
+    subtitle: 团队协作项目
+    date: 2024.08 – 2024.11
+    bullets:
+    - id: b1
+      text: 为两张核心数据集制定新鲜度到达窗口阈值规范，并撰写中英文两版运维排查说明手册，明确预期到达窗口与诊断步骤。
+      source_ref: raw/records.pdf#p5
+      fact_refs:
+      - card: proj-03
+        claim: my-role
+        subject: self
+        fingerprint: a4630738af3b6490175e7d6dbc15853f4f3ba07692a6e70eee5b7f461da6c525
+    - id: b2
+      text: 协同负责编写与部署 Airflow DAG 的 Platform Engineer 核查样本任务日志，严格区分个人阈值文档贡献与平台侧部署边界。
+      source_ref: raw/records.pdf#p5
+      fact_refs:
+      - card: proj-03
+        claim: claim-05
+        subject: team
+        fingerprint: deba8c67abeb5339d9623e84a4cc8c76488cf0b3850d6d1939a1afeeeca8fc37
+      - card: proj-03
+        claim: my-role
+        subject: self
+        fingerprint: a4630738af3b6490175e7d6dbc15853f4f3ba07692a6e70eee5b7f461da6c525
+  - id: proj-04
+    card_id: proj-04
+    title: Schema Drift Alert Prototype
+    subtitle: 课程探索脚本
+    date: 2024.03 – 2024.05
+    bullets:
+    - id: b1
+      text: 编写轻量级离线 JSON Schema 字段变化对比脚本原型，仅在静态样例文件验证，未接入 CI 或调度。
+      source_ref: raw/portfolio.pdf#p2
+      fact_refs:
+      - card: proj-04
+        claim: prototype
+        subject: self
+        fingerprint: efc674db9f44cff3e864755a1723e12a7e9f71798835efe480bc1cb698ac264c
+    - id: b2
+      text: 整理新增字段、类型变更与必填项缺失三类比对样例文档，作为课程探索归档备查。
+      source_ref: raw/portfolio.pdf#p2
+      fact_refs:
+      - card: proj-04
+        claim: prototype
+        subject: self
+        fingerprint: efc674db9f44cff3e864755a1723e12a7e9f71798835efe480bc1cb698ac264c
+- id: skills
+  kind: skills
+  title: 技术能力
+  items:
+  - id: skill-07
+    card_id: skill-07
+    title: 验证测试与双语工程协作
+    bullets:
+    - id: b1
+      text: 验证与测试：SQL 断言、Python、pytest、确定性回归夹具、空值/重复率/参照完整性校验。
+      source_ref: raw/portfolio.pdf#p4
+      fact_refs:
+      - card: skill-07
+        claim: skills-qa
+        subject: self
+        fingerprint: a0f368b05a91804ccd20c650bcebef84a77f6c187d327e211271ee238bc1bf09
+    - id: b2
+      text: 工程与协作：GitHub Actions CI 门禁、Airflow 阈值协作、event_time/ingestion_time 排障与双语文档。
+      source_ref: raw/portfolio.pdf#p4
+      fact_refs:
+      - card: skill-07
+        claim: skills-ops
+        subject: self
+        fingerprint: 07d3ca265dfa6cca37a1026df53de87d6e5afa64f441ccbc8c6a8bbeb9daca70

@@ -1,0 +1,62 @@
+template: academic-cv
+cjk_region: zh-Hans
+theme:
+  style: journal-ruled
+  color: '#294170'
+  heading: Source Serif 4
+  body: Source Sans 3
+  heading_cjk: Noto Serif SC
+  body_cjk: Noto Sans SC
+  name_tracking: 8
+  section_tracking: 5
+  item_gap_pt: 12.2
+  bullet_gap_pt: 5.0
+font_size_pt: 10.8
+line_leading_em: 0.78
+section_gap_pt: 15.5
+margin_mm: 19.0
+header_layout: split
+typography:
+  name:
+    zh_hans: Noto Serif SC
+    en: Source Serif 4
+    size_pt: 23.5
+  section:
+    zh_hans: Noto Serif SC
+    en: Source Serif 4
+    size_pt: 12.4
+  title:
+    zh_hans: Noto Serif SC
+    en: Source Serif 4
+    cjk_size_pt: 10.9
+    latin_size_pt: 11.1
+  subtitle:
+    zh_hans: Noto Sans SC
+    en: Source Sans 3
+    cjk_size_pt: 10.4
+    latin_size_pt: 10.6
+  bullet:
+    zh_hans: Noto Sans SC
+    en: Source Sans 3
+    cjk_size_pt: 10.4
+    latin_size_pt: 10.6
+  date:
+    zh_hans: Noto Sans SC
+    en: Source Sans 3
+    cjk_size_pt: 9.8
+    latin_size_pt: 10.1
+  contact:
+    zh_hans: Noto Sans SC
+    en: Source Sans 3
+    cjk_size_pt: 9.8
+    latin_size_pt: 10.1
+  citation_title:
+    zh_hans: Noto Serif SC
+    en: Source Serif 4
+    cjk_size_pt: 10.9
+    latin_size_pt: 11.1
+  citation_label:
+    zh_hans: Noto Sans SC
+    en: Source Sans 3
+    cjk_size_pt: 10.2
+    latin_size_pt: 10.4

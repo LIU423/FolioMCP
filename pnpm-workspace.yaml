@@ -1,0 +1,6 @@
+# Keep Vitest's Vite dependency compatible with the project's Node 22 baseline.
+overrides:
+  vitest>vite: ^6.4.6
+
+onlyBuiltDependencies:
+  - esbuild

@@ -1,0 +1,188 @@
+slug: data-quality
+mode: industry_resume
+lang: en
+target:
+  org: Northbay Metrics
+  role: Data Quality Engineer
+resume:
+  audience: professional
+  email: true
+sections:
+- id: education
+  kind: education
+  title: Education
+  items:
+  - id: edu-06
+    card_id: edu-06
+    title: B.S. in Information Systems
+    subtitle: North Shore State University
+    date: 2021.09 – 2025.05
+    bullets:
+    - id: b1
+      text: 'Selected coursework: Database Systems, Software Testing, Distributed Systems (selected from seven degree courses to match pipeline validation and reliability focus).'
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: edu-06
+        claim: courses
+        subject: self
+        fingerprint: bac395158b7c8d8973373988b9f8ed079e6371346f74d1bfea4695026475b5ba
+      - card: edu-06
+        claim: study
+        subject: self
+        fingerprint: 9daf0e761b9660e586208f8300eb7dcc014247188fccb5e0382b48426feac989
+    - id: b2
+      text: 'Capstone — Late-Arriving Events Replay Lab: deterministic synthetic event fixture comparing event time against ingestion time.'
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: edu-06
+        claim: degree-project
+        subject: self
+        fingerprint: 74fb0e5fc37792b42ded9837fcd12942f2f144a314ede5901b2a22b8163af858
+- id: experience
+  kind: experience
+  title: Experience
+  items:
+  - id: exp-01
+    card_id: exp-01
+    title: Analytics Data Quality Intern
+    subtitle: Harborview Metrics Lab
+    date: 2024.06 – 2024.12
+    bullets:
+    - id: b1
+      text: Authored 18 named SQL assertions in checks/activity_quality.sql across four production-facing tables, mapping every check to an explicit failure message in a structured handoff inventory.
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-01
+        claim: claim-01
+        subject: self
+        fingerprint: 764909d607a5c360d3dbd9cc5cc59538da2ef988f4cd935ad3d47022256ac60e
+    - id: b2
+      text: Added a pull-request CI validation job on shared infrastructure that installs test dependencies, builds affected models, blocks merging on assertion failures, and publishes a compact run summary.
+      source_ref: raw/records.pdf#p2
+      fact_refs:
+      - card: exp-01
+        claim: claim-02
+        subject: self
+        fingerprint: 82b7d4130600de11fce86f6dacd4a0babfb35c6600f37de0923c4fba4d44ec1a
+    - id: b3
+      text: Drafted a four-field incident retrospective template (owner, affected tables, detection signal, next action) adopted by the team and used across two reviewed postmortems.
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-01
+        claim: my-role
+        subject: self
+        fingerprint: 180c009ceff5569bce8a89eb72f557be25fb77e3f88325d1bccd98de668d45a7
+  - id: exp-05
+    card_id: exp-05
+    title: Research Assistant
+    subtitle: Urban Mobility Data Group
+    date: 2023.09 – 2024.05
+    bullets:
+    - id: b1
+      text: Cleaned multi-source university survey and sensor extracts prior to analysis, isolating inconsistent timestamps across incoming batches.
+      source_ref: raw/portfolio.pdf#p3
+      fact_refs:
+      - card: exp-05
+        claim: portfolio
+        subject: self
+        fingerprint: 7229a7a48e11141e631006ab728c0ad68fb6ebe172e5a7273bdb85c5d7c17109
+    - id: b2
+      text: Documented step-by-step data transformation decisions so analysts could audit cleaning logic and trace anomalies back to raw source files.
+      source_ref: raw/portfolio.pdf#p3
+      fact_refs:
+      - card: exp-05
+        claim: portfolio
+        subject: self
+        fingerprint: 7229a7a48e11141e631006ab728c0ad68fb6ebe172e5a7273bdb85c5d7c17109
+- id: projects
+  kind: projects
+  title: Selected projects
+  items:
+  - id: proj-02
+    card_id: proj-02
+    title: Late-Arriving Events Replay Lab
+    subtitle: Information Systems capstone
+    date: 2025.01 – 2025.03
+    bullets:
+    - id: b1
+      text: Built a deterministic seeded fixture (replay_lab) to replay late, duplicate and out-of-order events and compare event timestamps with ingestion timestamps.
+      source_ref: raw/portfolio.pdf#p1
+      fact_refs:
+      - card: proj-02
+        claim: portfolio
+        subject: self
+        fingerprint: 4ae387b87e05b902eec99abd82c1b8fe1c0a02456e0a9cfad80522a8eeaf4ad6
+      - card: edu-06
+        claim: degree-project
+        subject: self
+        fingerprint: 74fb0e5fc37792b42ded9837fcd12942f2f144a314ede5901b2a22b8163af858
+      - card: proj-02
+        claim: claim-04
+        subject: project
+        fingerprint: 57903508d4a6fe8582e9522a3bd9c6b141160bad1af91d274422a248e0612b28
+    - id: b2
+      text: Implemented a repeatable replay command and regression test suite covering delayed arrivals, duplicate event IDs, and ordering drift on synthetic data, explicitly documenting assumptions and non-production scope.
+      source_ref: raw/portfolio.pdf#p1
+      fact_refs:
+      - card: proj-02
+        claim: portfolio
+        subject: self
+        fingerprint: 4ae387b87e05b902eec99abd82c1b8fe1c0a02456e0a9cfad80522a8eeaf4ad6
+      - card: proj-02
+        claim: claim-04
+        subject: project
+        fingerprint: 57903508d4a6fe8582e9522a3bd9c6b141160bad1af91d274422a248e0612b28
+  - id: proj-03
+    card_id: proj-03
+    title: Airflow Data Freshness Pipeline
+    subtitle: Team workflow contribution
+    date: 2024.08 – 2024.11
+    bullets:
+    - id: b1
+      text: Proposed data-freshness threshold specifications for two datasets and authored operator-facing dataset notes clarifying expected arrival windows and diagnostic steps.
+      source_ref: raw/records.pdf#p5
+      fact_refs:
+      - card: proj-03
+        claim: my-role
+        subject: self
+        fingerprint: 990d5b6e8da56a4fc9fb51fc4739b4202c46621fef26576d625c375e842ae05c
+    - id: b2
+      text: Reviewed sample task outputs alongside the platform engineer who created and deployed the Airflow DAG, keeping clear separation between threshold design and pipeline deployment.
+      source_ref: raw/records.pdf#p5
+      fact_refs:
+      - card: proj-03
+        claim: claim-05
+        subject: team
+        fingerprint: 347a377600f8fc9b2b1f208a30a3a1daeb84808d58d4830e9b1d95ef71cc3ba5
+      - card: proj-03
+        claim: my-role
+        subject: self
+        fingerprint: 990d5b6e8da56a4fc9fb51fc4739b4202c46621fef26576d625c375e842ae05c
+- id: skills
+  kind: skills
+  title: Technical skills
+  items:
+  - id: skill-07
+    card_id: skill-07
+    title: Validation, Testing & Pipeline Tooling
+    bullets:
+    - id: b1
+      text: 'Data Validation: SQL assertions (checks/activity_quality.sql), Python test fixtures, deterministic event-replay testing, regression test documentation.'
+      source_ref: raw/portfolio.pdf#p5
+      fact_refs:
+      - card: skill-07
+        claim: portfolio
+        subject: self
+        fingerprint: 169708218b634cb2697e82082bebb2aab8204120c0c7752aac61f06fe3b11c06
+    - id: b2
+      text: 'Workflow & Operations: Pull-request CI quality gates, affected-model builds, Airflow freshness thresholds & operator runbooks, incident retrospective templates.'
+      source_ref: raw/portfolio.pdf#p5
+      fact_refs:
+      - card: skill-07
+        claim: portfolio
+        subject: self
+        fingerprint: 169708218b634cb2697e82082bebb2aab8204120c0c7752aac61f06fe3b11c06
+      - card: exp-01
+        claim: claim-02
+        subject: self
+        fingerprint: 82b7d4130600de11fce86f6dacd4a0babfb35c6600f37de0923c4fba4d44ec1a

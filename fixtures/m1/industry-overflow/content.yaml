@@ -1,0 +1,127 @@
+slug: coastal-data-engineer
+mode: industry_resume
+lang: en
+target:
+  org: Northbank Signal Lab
+  role: Coastal Data Engineer
+sections:
+  - id: education
+    title: Education
+    kind: education
+    items:
+      - id: msc
+        card_id: edu-estuary
+        title: MSc in Hydroinformatics · Meridian Estuary Institute
+        date: '2022.09 – 2024.06'
+        bullets:
+          - id: thesis
+            text: Compared gap-handling policies using matched synthetic observations, then repeated the comparisons at different reporting intervals to measure how often apparent improvements survived a change in sampling frequency.
+          - id: datasets
+            text: Published an exercise set with irregularly spaced tide readings, event labels, and a written explanation of the assumptions behind each reference answer and each deliberately ambiguous case.
+          - id: coursework
+            text: Completed graduate work in time-series analysis, probabilistic modeling, scientific computing, and data management using reproducible exercises with peer-reviewed solution notes.
+  - id: experience
+    title: Experience
+    kind: experience
+    items:
+      - id: marshline
+        card_id: exp-marshline
+        title: Research Engineer · Marshline Observatory
+        date: '2024.07 – 2026.09'
+        bullets:
+          - id: replay
+            text: Built replay tests for missing packets, late arrivals, and timestamp drift in a simulated sensor feed, with equivalent examples for both event-time and ingestion-time interpretations of the same source observations.
+          - id: triage
+            text: Added runbook checks that separated data quality issues from replay configuration errors and linked common symptoms to the first diagnostic query an engineer could run on a local snapshot.
+          - id: handover
+            text: Prepared a handover exercise in which new team members could reproduce an anomaly from a public synthetic example, identify the relevant quality flag, and write a brief account of how the dashboard result changed.
+          - id: ingest
+            text: Wrote import checks for duplicate records and invalid timestamps, retaining enough provenance to distinguish a repeated source record from a previously unseen measurement carrying the same reported timestamp.
+          - id: monitors
+            text: Documented observability checks for arrival lag, gaps in active streams, and expected maintenance periods so that support staff could interpret each chart in the context of the collection schedule.
+          - id: review
+            text: Reviewed proposed changes to time-series cleaning and alerting rules against stored failure examples, and recorded which results reflected deliberate policy differences versus inconsistencies in the implementation.
+          - id: analyst
+            text: Worked with analysts to trace disagreements between weekly summaries back to their source records, reconnecting charts to the exact filters, timezone conversions, and aggregation choices that produced them.
+          - id: samples
+            text: Maintained a small set of anonymized mock incident reports and replay configurations, rotating examples through documentation to keep onboarding exercises focused on different parts of the pipeline.
+          - id: migration
+            text: Compared expected aggregates across two versions of the simulated ingestion pipeline before switching its default workflow, documenting which differences required a replay and which were explained by formatting changes.
+      - id: field-notes
+        title: Field Data Assistant · Meridian Estuary Institute
+        date: '2023.02 – 2024.02'
+        bullets:
+          - id: dictionary
+            text: Maintained a data dictionary that recorded each sensor field, its unit, the valid ranges used by exercises, and the circumstances under which researchers should treat a value as unavailable.
+          - id: scheduling
+            text: Compiled a research collection calendar with expected recording intervals, maintenance visits, and exceptions, then checked whether each example analysis respected the observation periods documented in the notes.
+          - id: workshop
+            text: Prepared notebook examples for a workshop on field-data quality, including before-and-after summaries for duplicate removal, timezone normalization, and reconciliation of observations collected at different intervals.
+          - id: reproducibility
+            text: Reproduced sample figures from a clean working directory and recorded the order of preprocessing and analysis steps so new students could distinguish setup errors from changes in the data.
+  - id: projects
+    title: Selected Projects
+    kind: projects
+    items:
+      - id: tidal
+        card_id: proj-tidal
+        title: Tidal Sensor Replay Kit
+        date: '2025.04 – 2026.07'
+        bullets:
+          - id: scenarios
+            text: Designed deterministic tide traces and failure cases for repeatable comparison of gap-handling logic, including one case in which consecutive missing readings occurred immediately before a scheduled maintenance pause.
+            source_ref: raw/papers/tidal-notes.pdf#p1
+          - id: internal
+            text: Maintained a checklist for reviewing the synthetic scenario labels.
+          - id: runners
+            text: Built a simple command-line replay runner with named configurations so each example could be rerun using one command and the resulting observations could be traced back to the selected source file.
+          - id: boundaries
+            text: Added boundary cases for timezone changes and irregular sampling, with parallel examples that isolated a single factor so analysts could explain why each preprocessing rule affected the output.
+          - id: baseline
+            text: Recorded a baseline comparison for each sample trace, capturing the frequency and placement of gaps alongside the exact version of the generated input and the settings used to produce its summary.
+          - id: interchange
+            text: Documented a minimal interchange format for traces, quality flags, and observed-versus-expected values, which made it possible to compare reports from scripts with different internal representations.
+          - id: docs
+            text: Wrote a worked example tracing a missing reading through import, replay, aggregation, and charting, including the places where different timestamps legitimately led to different interpretations.
+          - id: quality
+            text: Added checks for incomplete scenario descriptions, out-of-order timestamps, missing metadata, and tags that no longer matched the behavior demonstrated by the corresponding mock observations.
+      - id: protocol
+        card_id: pub-tidal-notes
+        title: Auditable Replay Protocol
+        date: '2026.08'
+        bullets:
+          - id: notes
+            text: Documented how to trace a replay result back to its source observations and configuration, and provided a compact reporting checklist for comparing runs when the quality flags or input revisions differed.
+            source_ref: raw/papers/tidal-notes.pdf#p1
+          - id: decisions
+            text: Recorded examples of disagreements in manual trace review, using the discussion notes to distinguish ambiguous definitions from cases that lacked enough context to assign a label consistently.
+          - id: documentation
+            text: Prepared a separate appendix with worked reproductions of packet loss and clock drift, including the starting data, relevant parameters, and intermediate states for each example.
+          - id: reconciliation
+            text: Compared local reports of delayed observations with the simulated source stream’s event log and documented the assumptions required to match observations across the two reporting formats.
+          - id: release
+            text: Assembled a public mock bundle with a source manifest, example replay configurations, and a short reproduction guide so reviewers could independently rerun the workflow without external inputs.
+      - id: notebook
+        title: Coastal Observations Notebook
+        date: '2024.08 – 2025.03'
+        bullets:
+          - id: sampling
+            text: Created an annotated notebook showing how irregularly spaced observations interact with aggregation windows, using more than one synthetic trace to separate general behavior from example-specific patterns.
+          - id: annotations
+            text: Added cross-references from each chart back to the underlying mock records and notebook cells, allowing a reader to reconstruct the summary without relying on source files outside the project.
+          - id: consistency
+            text: Reviewed plotting assumptions with readers using different tools and documented when summaries differed because of inclusive window boundaries, timezone defaults, or handling of missing values.
+  - id: skills
+    title: Skills
+    kind: skills
+    items:
+      - id: tools
+        title: Python · SQL · Git · time-series validation
+        bullets: []
+      - id: methods
+        title: Technical Documentation · Reproducible Workflows
+        bullets:
+          - id: protocols
+            text: Write reproduction instructions that list every input file, command, and expected intermediate state required to connect a result to the records and assumptions that generated it.
+          - id: quality
+            text: Design validation examples covering invalid units, duplicates, missing records, late arrivals, and rounding changes, with a clear record of why each expected result is correct in context.

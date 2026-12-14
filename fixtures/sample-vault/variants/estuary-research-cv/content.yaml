@@ -1,0 +1,166 @@
+slug: estuary-research-cv
+mode: academic_cv
+lang: zh
+target:
+  org: Meridian Estuary Institute
+  role: PhD in Environmental Data Science
+sections:
+  - id: education
+    title: 教育经历 / Education
+    kind: education
+    items:
+      - id: msc
+        card_id: edu-estuary
+        title: 水文信息学硕士 · MSc in Hydroinformatics
+        date: '2022.09 – 2024.06'
+        bullets:
+          - id: institute
+            text: 子午河口研究院（Meridian Estuary Institute），研究潮汐传感网络中的观测缺失与时序对齐。
+          - id: thesis
+            text: 'Thesis: Comparing gap-handling policies for intermittent coastal sensor feeds using matched synthetic observations.'
+      - id: bsc
+        title: 应用数学学士 · BSc in Applied Mathematics
+        date: '2018.09 – 2022.06'
+        bullets:
+          - id: institute
+            text: Fenmere College。毕业项目比较插值模型在不等间隔观测中的行为，并记录数据处理决策。
+  - id: interests
+    title: 研究兴趣 / Research Interests
+    kind: research_interests
+    items:
+      - id: observation
+        title: 可审计的环境观测 · Auditable environmental sensing
+        bullets:
+          - id: missingness
+            text: 研究真实缺失、延迟到达与采样频率变化如何影响时间序列质量判断。
+          - id: validation
+            text: Design reproducible comparisons that distinguish observation gaps from failures in downstream processing.
+      - id: provenance
+        title: 时序数据溯源 · Time-series provenance
+        bullets:
+          - id: protocols
+            text: 为海岸观测数据设计可复核的标注协议，使同一片段能够由不同研究者独立回放和对比。
+  - id: publications
+    title: 论文 / Publications
+    kind: publications
+    items:
+      - id: tidal-notes
+        card_id: pub-tidal-notes
+        title: 'Tidal Notes: Auditable Replay for Intermittent Coastal Sensors'
+        date: '2026.08'
+        publication:
+          authors: ['Noor Valewick*', 'Lin Tidemark*', Edda Fenmere]
+          highlight_author: Lin Tidemark
+          venue: Graywater Workshop on Environmental Data
+          status: accepted
+          url: https://example.org/research/tidal-notes
+        bullets:
+          - id: contribution
+            text: 提出回放协议并标注合成故障片段。* Equal contribution / 共一作者。
+            source_ref: raw/papers/tidal-notes.pdf#p1
+          - id: appendix
+            text: Prepared worked examples of packet loss and timestamp drift, including the assumptions needed to reproduce each scenario.
+  - id: experience
+    title: 研究经历 / Research Experience
+    kind: experience
+    items:
+      - id: marshline
+        card_id: exp-marshline
+        title: 研究工程师 · Marshline Observatory
+        date: '2024.07 – 2026.09'
+        bullets:
+          - id: simulations
+            text: 为模拟海岸监测数据构建回放测试，把分组丢失、延迟到达和时钟漂移写成可独立复核的故障场景。
+          - id: handbook
+            text: Wrote a troubleshooting handbook that traces changes in summary charts to source records, quality flags, and run configurations.
+          - id: collaboration
+            text: 与现场记录团队复核观测标签，将人工记录的不确定性纳入测试案例，并整理跨团队复核流程。
+      - id: tidal
+        card_id: proj-tidal
+        title: 潮汐传感回放工具 · Tidal Sensor Replay Kit
+        date: '2025.04 – 2026.07'
+        bullets:
+          - id: cases
+            text: Designed tide profiles with deterministic gaps, then documented which cases were suitable for comparing imputation policies.
+            source_ref: raw/papers/tidal-notes.pdf#p1
+          - id: comparisons
+            text: 以相同的合成潮位轨迹比较不同缺失处理方式，保留模拟参数与案例版本以便复查。
+      - id: wetland
+        title: 湿地数据读书小组 · Wetland Data Reading Group
+        date: '2023.03 – 2024.05'
+        bullets:
+          - id: reviews
+            text: Prepared reproducibility notes on field-data papers, covering sampling design, uncertainty reporting, and data availability.
+          - id: walkthroughs
+            text: 组织小组走查公开示例的预处理流程，记录哪些结论依赖人工筛查与阈值选择。
+  - id: awards
+    title: 荣誉 / Awards
+    kind: awards
+    items:
+      - id: archive-grant
+        title: Graywater Student Archive Grant · 学生数据归档资助
+        date: '2024.02'
+        bullets:
+          - id: archive
+            text: 用于整理合成水文序列、注释和复现实验说明，作为课程和读书小组的公共材料。
+      - id: poster
+        title: Fenmere Field Methods Poster Prize · 海岸调查方法海报奖
+        date: '2023.10'
+        bullets:
+          - id: topic
+            text: Presented a poster on comparing interpolation methods under irregular sampling and reporting the sensitivity of conclusions.
+  - id: service
+    title: 学术服务 / Academic Service
+    kind: academic_service
+    items:
+      - id: workshop
+        title: Graywater Environmental Data Workshop · 会议志愿者
+        date: '2026.08'
+        bullets:
+          - id: materials
+            text: Prepared the demo dataset inventory and checked that the hands-on instructions worked in a clean environment.
+      - id: methods-clinic
+        title: Coastal Data Methods Clinic · 方法讨论会协办
+        date: '2025.02 – 2025.11'
+        bullets:
+          - id: sessions
+            text: 协助设计以数据缺失、异常标记和复现检查为主题的练习，整理每场讨论形成的问题清单。
+          - id: examples
+            text: Reworked exercises into short examples with an annotated source, a baseline workflow, and expected failure symptoms.
+  - id: talks
+    title: 报告 / Talks
+    kind: talks
+    items:
+      - id: replay-talk
+        title: When a Missing Sample Is Late · 如何区分采样缺失与延迟到达
+        date: '2026.04'
+        bullets:
+          - id: abstract
+            text: Seminar at Marshline Observatory. Demonstrated how event timestamps and ingestion timestamps change the interpretation of a replay.
+      - id: provenance-talk
+        title: 一张图表的观测溯源 · Tracing a Chart Back to Observations
+        date: '2025.05'
+        bullets:
+          - id: abstract
+            text: 为湿地数据读书小组展示从摘要图表回到原始观测、质量标记与预处理参数的复核步骤。
+
+  - id: teaching
+    title: 教学经历 / Teaching
+    kind: teaching
+    items:
+      - id: data-practicum
+        title: 河口观测数据实习 · Estuary Data Practicum
+        date: '2025.09 – 2025.12'
+        bullets:
+          - id: preparation
+            text: 为学生准备合成潮位序列与质量标记，设计可在普通笔记本电脑运行的数据清理及可视化练习。
+          - id: feedback
+            text: Reviewed short reports on tide-gauge drift and asked students to trace each plotted feature to its source observations.
+      - id: reproducible-notebooks
+        title: 可复现研究笔记工作坊 · Reproducible Research Notebook Workshop
+        date: '2024.11'
+        bullets:
+          - id: tutorial
+            text: Built a bilingual tutorial that reproduces an estuary observation summary from timestamped readings, validation rules, and plotting inputs.
+          - id: review
+            text: 协助学生交换复现步骤，记录时区、单位换算和缺失值处理对分析结果的影响。

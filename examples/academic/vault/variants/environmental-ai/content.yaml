@@ -1,0 +1,309 @@
+slug: environmental-ai
+mode: academic_cv
+lang: en
+target:
+  org: North Sea Institute for Climate Informatics
+  role: PhD in Multimodal Environmental AI
+sections:
+- id: education
+  kind: education
+  title: Education
+  items:
+  - id: exp-msc
+    card_id: exp-msc
+    title: MSc in Data Science programme (award unverified)
+    subtitle: Delta Coast University
+    date: 2022–2024
+    bullets:
+    - id: b1
+      text: 'Selected coursework: Statistical Learning, Scientific Data Management, Information Retrieval (chosen from six graduate courses for multimodal evaluation and scientific data workflows).'
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: exp-msc
+        claim: courses
+        subject: self
+        fingerprint: fbb81b77bac8d1196d7ec11061edf961925252ddc47cc174e69b401824b255d9
+      - card: exp-msc
+        claim: study
+        subject: self
+        fingerprint: 1dd4bc44dc45c73ef8cebf822effa7ffa3c5870c576a3c578164fba1552d1386
+    - id: b2
+      text: 'Research project — Grounded Descriptions for Wetland Change Detection: built an annotation guide separating directly visible features in wetland imagery from inferred ecological claims; graduate study documented, degree award unverified.'
+      source_ref: raw/education.pdf#p1
+      fact_refs:
+      - card: exp-msc
+        claim: degree-project
+        subject: self
+        fingerprint: 3d940d85c984584fa1a8ca7e0a312a8c0527fc670edb5262147e7bd9977ad0c1
+      - card: exp-msc
+        claim: study
+        subject: self
+        fingerprint: 1dd4bc44dc45c73ef8cebf822effa7ffa3c5870c576a3c578164fba1552d1386
+  - id: exp-bsc
+    card_id: exp-bsc
+    title: BSc in Applied Mathematics
+    subtitle: Alder River University
+    date: 2018–2022
+    bullets:
+    - id: b1
+      text: 'Selected coursework: Probability, Numerical Methods (quantitative foundations later applied to controlled machine-learning evaluation and error analysis).'
+      source_ref: raw/education.pdf#p2
+      fact_refs:
+      - card: exp-bsc
+        claim: courses
+        subject: self
+        fingerprint: 316dfcde33d115d877facbdd442bbe82161ca22dc1b59b18de6feea62af1f5d0
+      - card: exp-bsc
+        claim: study
+        subject: self
+        fingerprint: df6280a1f126a7d36982f6e0bbd49124f385c0ea0937dd1850c808ffe566e907
+    - id: b2
+      text: 'Degree project — Interpolation of Coastal Waterline Observations: compared interpolation methods across shoreline observation series, quantifying missing-record effects and documenting estimator limits.'
+      source_ref: raw/education.pdf#p2
+      fact_refs:
+      - card: exp-bsc
+        claim: degree-project
+        subject: self
+        fingerprint: 39bce1218b69b3f59454a0cf47ec616b57f471a9d79a86f5c1d8e85a511a569d
+- id: research
+  kind: research
+  title: Research projects
+  items:
+  - id: exp-coastal-eval
+    card_id: exp-coastal-eval
+    title: Evaluation of coastal image and text models
+    subtitle: Protocol v1.2 · Shared-split benchmark
+    date: 2024–2026
+    bullets:
+    - id: b1
+      text: Designed a shared split for 4,800 image-caption pairs across 12 monitoring sites to compare six baselines under identical evaluation conditions.
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-coastal-eval
+        claim: claim-shared-split
+        subject: self
+        fingerprint: efe0d07128c5c825aa14421c83be59c12bbcd699331622460b0758cf2d5c4785
+    - id: b2
+      text: Grouped records by monitoring site and froze a 70 / 15 / 15 train/validation/test split prior to model runs, holding 720 test pairs strictly outside prompt and threshold selection with matched candidate labels, preprocessing, random seeds, and scoring code.
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-coastal-eval
+        claim: claim-shared-split
+        subject: self
+        fingerprint: efe0d07128c5c825aa14421c83be59c12bbcd699331622460b0758cf2d5c4785
+    - id: b3
+      text: Completed the release checklist (18 May 2026) delivering a hashed split manifest for all 4,800 records, a one-command evaluation entry point, six baseline configuration files, and per-site and per-class metrics.
+      source_ref: raw/records.pdf#p2
+      fact_refs:
+      - card: exp-coastal-eval
+        claim: claim-reproducibility
+        subject: project
+        fingerprint: e17192f5c5831979078f2302ec350b3a0b0bf7ed6feefa82b51db22532d74fba
+  - id: exp-wetland-vlm
+    card_id: exp-wetland-vlm
+    title: Evidence in wetland change descriptions
+    subtitle: Annotation Handbook v2.1 · Grounding analysis
+    date: 2023–2025
+    bullets:
+    - id: b1
+      text: Authored Annotation Handbook v2.1 defining four explicit evidence labels—visible water extent, vegetation pattern, built structure, and unsupported ecological inference—to distinguish observable scene cues from ecological speculation.
+      source_ref: raw/portfolio.pdf#p1
+      fact_refs:
+      - card: exp-wetland-vlm
+        claim: portfolio
+        subject: self
+        fingerprint: 605a487ed00527c0d00c171a060d9285bf856d80cf927389221e438fe7ae7d50
+      - card: exp-wetland-vlm
+        claim: claim-annotation-guide
+        subject: project
+        fingerprint: e1c455413df146b4287b5f9db2e3591ec98f21e17efaacd7fc04a605e4dbf613
+    - id: b2
+      text: Organized qualitative error review across 1,200 wetland images, pairing two independent annotators on a 240-image overlap with formal adjudication notes for every disagreement.
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-wetland-vlm
+        claim: claim-annotation-guide
+        subject: project
+        fingerprint: e1c455413df146b4287b5f9db2e3591ec98f21e17efaacd7fc04a605e4dbf613
+  - id: exp-model-training
+    card_id: exp-model-training
+    title: Multispectral image adaptation
+    subtitle: Joint evaluation & manuscript study
+    date: 2024–2025
+    bullets:
+    - id: b1
+      text: Led dataset curation, site-grouped evaluation design, held-out test-partition analysis, and manuscript drafting under the shared comparison protocol.
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: exp-model-training
+        claim: my-role
+        subject: self
+        fingerprint: 72e9617c7fccbf4d46a94d1d205cf2327d038ed6284d12c8d14fc6ed6f1cd0a8
+    - id: b2
+      text: Collaborated with co-author Ravi Patel, who implemented the model architecture and executed all 18 training configurations on the shared compute cluster.
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: exp-model-training
+        claim: claim-coauthor-training
+        subject: team
+        fingerprint: 63aed95a4fed0f61115dd18b48315aca4999c88725c6997c2dd6c0896f3028e5
+- id: publications
+  kind: publications
+  title: Manuscript
+  items:
+  - id: exp-preprint
+    card_id: exp-preprint
+    title: Multimodal Evidence for Coastal Habitat Classification
+    date: '2026'
+    publication:
+      authors:
+      - Nora Lind
+      - Ravi Patel
+      - Elena Sørensen
+      highlight_author: Nora Lind
+      status: preprint
+    bullets:
+    - id: b1
+      text: Preprint posted 2 June 2026 linking versioned evaluation source; no peer-reviewed journal or conference acceptance recorded.
+      source_ref: raw/records.pdf#p5
+      fact_refs:
+      - card: exp-preprint
+        claim: claim-preprint-status
+        subject: project
+        fingerprint: 825076763aee2c593657648769ecd9d574471227c944a84e9ae2273793bc97c3
+    - id: b2
+      text: 'My contribution: data curation, shared-split evaluation design, held-out qualitative and quantitative error analysis, and manuscript drafting.'
+      source_ref: raw/records.pdf#p4
+      fact_refs:
+      - card: exp-model-training
+        claim: my-role
+        subject: self
+        fingerprint: 72e9617c7fccbf4d46a94d1d205cf2327d038ed6284d12c8d14fc6ed6f1cd0a8
+- id: fieldwork
+  kind: experience
+  title: Field and laboratory experience
+  items:
+  - id: exp-marine-lab
+    card_id: exp-marine-lab
+    title: Research Assistant
+    subtitle: Marine Observation Lab
+    date: 2022–2024
+    bullets:
+    - id: b1
+      text: Aligned field observation notes with coastal imagery and environmental sensor logs across longitudinal monitoring records.
+      source_ref: raw/portfolio.pdf#p6
+      fact_refs:
+      - card: exp-marine-lab
+        claim: activity
+        subject: self
+        fingerprint: 84cd564a315cdaa0e705d8ce4e64593ff60df56b217484db473bd2f59c77e28a
+    - id: b2
+      text: Documented recurring cross-modal data quality issues and metadata mismatches prior to downstream modeling (excluding unconfirmed weekly summary authorship).
+      source_ref: raw/portfolio.pdf#p6
+      fact_refs:
+      - card: exp-marine-lab
+        claim: activity
+        subject: self
+        fingerprint: 84cd564a315cdaa0e705d8ce4e64593ff60df56b217484db473bd2f59c77e28a
+  - id: exp-fieldwork
+    card_id: exp-fieldwork
+    title: Coastal field observation practicum
+    subtitle: Supervised coastal survey
+    date: '2021'
+    bullets:
+    - id: b1
+      text: Recorded structured vegetation, waterline, and weather observations during a supervised coastal field practicum.
+      source_ref: raw/portfolio.pdf#p5
+      fact_refs:
+      - card: exp-fieldwork
+        claim: portfolio
+        subject: self
+        fingerprint: 2179c22db2b1a5b5d9003c31d81269c341ace439e6df4ed7bd933395b88c56fa
+    - id: b2
+      text: Used direct field experience to frame practical research questions about sensor coverage limits and systematic gaps between remote imagery and ground conditions.
+      source_ref: raw/portfolio.pdf#p5
+      fact_refs:
+      - card: exp-fieldwork
+        claim: portfolio
+        subject: self
+        fingerprint: 2179c22db2b1a5b5d9003c31d81269c341ace439e6df4ed7bd933395b88c56fa
+- id: skills
+  kind: skills
+  title: Research methods & reproducibility
+  items:
+  - id: exp-python
+    card_id: exp-python
+    title: Research computing & experiment tracking
+    bullets:
+    - id: b1
+      text: Python and PyTorch for multimodal model evaluation, statistical slicing, and held-out error analysis.
+      source_ref: raw/portfolio.pdf#p4
+      fact_refs:
+      - card: exp-python
+        claim: portfolio
+        subject: self
+        fingerprint: a53fd4de24f74ff91a6b9a0f57565a9677ef16776e9af19d4ee2e8d3c98e626e
+    - id: b2
+      text: Maintains versioned experiment configurations, fixed random seeds, and concise README-style run notes to support repeatable evaluations.
+      source_ref: raw/portfolio.pdf#p4
+      fact_refs:
+      - card: exp-python
+        claim: portfolio
+        subject: self
+        fingerprint: a53fd4de24f74ff91a6b9a0f57565a9677ef16776e9af19d4ee2e8d3c98e626e
+  - id: exp-coastal-eval
+    card_id: exp-coastal-eval
+    title: Reproducibility & data-hygiene auditing
+    bullets:
+    - id: b1
+      text: Documented explicit exclusion rules for 37 corrupted image files in the coastal benchmark release and verified one-command evaluation runs.
+      source_ref: raw/records.pdf#p2
+      fact_refs:
+      - card: exp-coastal-eval
+        claim: claim-reproducibility
+        subject: project
+        fingerprint: e17192f5c5831979078f2302ec350b3a0b0bf7ed6feefa82b51db22532d74fba
+    - id: b2
+      text: Re-running the archived evaluation package in the frozen environment reproduced aggregate benchmark scores within 0.002.
+      source_ref: raw/records.pdf#p2
+      fact_refs:
+      - card: exp-coastal-eval
+        claim: claim-reproducibility
+        subject: project
+        fingerprint: e17192f5c5831979078f2302ec350b3a0b0bf7ed6feefa82b51db22532d74fba
+  - id: exp-wetland-vlm
+    card_id: exp-wetland-vlm
+    title: Grounded qualitative error analysis
+    bullets:
+    - id: b1
+      text: Applied the four-category evidence taxonomy (water extent, vegetation patterns, built structures, unsupported ecological inferences) to structure dual-annotator reviews and adjudication logs.
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-wetland-vlm
+        claim: claim-annotation-guide
+        subject: project
+        fingerprint: e1c455413df146b4287b5f9db2e3591ec98f21e17efaacd7fc04a605e4dbf613
+    - id: b2
+      text: Audited 1,200 wetland descriptions including a 240-image dual-annotator overlap, documenting disagreement patterns to isolate unsupported ecological inferences from visible scene cues.
+      source_ref: raw/records.pdf#p3
+      fact_refs:
+      - card: exp-wetland-vlm
+        claim: claim-annotation-guide
+        subject: project
+        fingerprint: e1c455413df146b4287b5f9db2e3591ec98f21e17efaacd7fc04a605e4dbf613
+      - card: exp-wetland-vlm
+        claim: portfolio
+        subject: self
+        fingerprint: 605a487ed00527c0d00c171a060d9285bf856d80cf927389221e438fe7ae7d50
+  - id: exp-coastal-protocol
+    card_id: exp-coastal-eval
+    title: Controlled benchmark design
+    bullets:
+    - id: b1
+      text: Enforced site-grouped splitting (12 monitoring sites, 70 / 15 / 15 ratio) and strict held-out test isolation (720 pairs) to prevent geographic leakage during prompt and threshold selection.
+      source_ref: raw/records.pdf#p1
+      fact_refs:
+      - card: exp-coastal-eval
+        claim: claim-shared-split
+        subject: self
+        fingerprint: efe0d07128c5c825aa14421c83be59c12bbcd699331622460b0758cf2d5c4785
