@@ -67,6 +67,15 @@
 
 ![相同比例的两份单页 PDF。左为首稿，右为按用户反馈补充实习和项目细节后的定稿。](docs/images/before-after.zh-CN.png)
 
+<details>
+<summary>如果超出一页，AI 助手会怎么改？</summary>
+
+[查看 Elliot 的英文工程案例](examples/engineering/README.md)。左侧通用稿有几行落到了第二页，Studio 暂不允许导出。助手删去写作中心兼职和模式漂移原型，把岗位看重的 SQL 校验和合并前检查写得更具体。右侧定稿保持原字号和页边距，恰好一页，可以导出 PDF。
+
+![Elliot 的英文简历对照。左侧通用稿超出一页，右侧对岗稿缩至一页。](docs/images/before-after.en.png)
+
+</details>
+
 下面三组简体中文虚构案例展示同一套流程如何适应文科、理工与学术申请，每例都有独立资料库与预制示范稿：
 
 ![三套简体中文虚构案例实排成品一览：林疏月策展助理 1 页、周明远数据质量工程师 1 页、苏致远环境多模态 AI 博士 2 页。](docs/images/three-resumes.zh-CN.png)
