@@ -18,7 +18,8 @@ function file(name) {
 }
 function tar(args) {
   const tool = process.platform === 'win32' ? path.join(process.env.SystemRoot, 'System32', 'tar.exe') : 'tar';
-  const result = spawnSync(tool, args, { windowsHide: true, encoding: 'utf8', timeout: 300000 });
+  // Keep non-ASCII parent paths out of Windows tar's command-line arguments.
+  const result = spawnSync(tool, args, { cwd: __dirname, windowsHide: true, encoding: 'utf8', timeout: 300000 });
   if (result.error || result.status !== 0)
     throw Error('无法使用系统 tar 解压。请检查 tar --version 和可写空间。' + (result.stderr || ''));
 }
@@ -57,7 +58,7 @@ async function start() {
     tar(['--version']);
     console.error('正在本地展开 FolioMCP，首次运行可能需要一两分钟…');
     fs.mkdirSync(app);
-    for (const name of Object.keys(kit.files)) tar(['-xzf', here(name), '-C', app]);
+    for (const name of Object.keys(kit.files)) tar(['-xzf', name, '-C', 'app']);
     fs.writeFileSync(stamp, signature, { flag: 'wx' });
   }
   if (!fs.lstatSync(app).isDirectory() || !fs.existsSync(stamp) || file(stamp).toString() !== signature)

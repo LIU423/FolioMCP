@@ -28,6 +28,11 @@ jobs:
         with:
           version: 10.34.1
 
+      # The checkout and the offline kit staging directory can be on different drives.
+      - name: Share pnpm store with offline kit build
+        shell: pwsh
+        run: '"npm_config_store_dir=$env:RUNNER_TEMP\folio-pnpm-store" >> $env:GITHUB_ENV'
+
       - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
