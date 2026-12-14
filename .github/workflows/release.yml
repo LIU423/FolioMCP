@@ -68,7 +68,6 @@ jobs:
           $safeName = $pkg.name.TrimStart('@').Replace('/', '-')
           Copy-Item "release-artifacts/kit/$safeName-$($pkg.version).tgz" "release-artifacts/"
           Copy-Item "release-artifacts/kit/$safeName-$($pkg.version)-local.zip" "release-artifacts/$safeName-v$($pkg.version)-portable.zip"
-          Copy-Item "release-artifacts/kit/$safeName-$($pkg.version)-local.zip.sha256" "release-artifacts/"
           Get-ChildItem release-artifacts -File | ForEach-Object {
             $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             "$h  $($_.Name)"
@@ -87,8 +86,8 @@ jobs:
           $typst = Join-Path $HOME '.folio-mcp/bin/typst.exe'
           node tests/kit-smoke.mjs $zip $typst
 
-      - name: Publish to npm (tag push only, requires non-private package.json and NPM_TOKEN)
-        if: startsWith(github.ref, 'refs/tags/v') && env.NODE_AUTH_TOKEN != ''
+      - name: Publish to npm (requires matching NPM_PUBLISH_TAG and NPM_TOKEN)
+        if: startsWith(github.ref, 'refs/tags/v') && vars.NPM_PUBLISH_TAG == github.ref_name && env.NODE_AUTH_TOKEN != ''
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         shell: pwsh

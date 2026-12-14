@@ -1,6 +1,6 @@
 {
   "name": "@liu423/folio-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local-first MCP server and Typst Studio for evidence-backed, role-tailored résumés and academic CVs.",
   "license": "Apache-2.0",
   "publishConfig": {

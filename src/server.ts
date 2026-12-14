@@ -19,7 +19,7 @@ type Preview = Awaited<ReturnType<typeof compilePreview>>;
 
 export async function createFolioServer(workspace: string, onPreview?: (slug: string, result: Preview | Error) => void) {
   const root = resolve(workspace);
-  const server = new McpServer({ name: 'folio-mcp', version: '0.1.0' });
+  const server = new McpServer({ name: 'folio-mcp', version: '0.1.1' });
   const studio = createStudio(root, onPreview);
   await studio.ready;
   const bridge = await startBridge(root, studio);

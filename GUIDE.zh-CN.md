@@ -21,7 +21,7 @@ pnpm pack --pack-destination "$env:TEMP"
 $demo = New-Item -ItemType Directory (Join-Path $env:TEMP "folio-demo-$([guid]::NewGuid())")
 Set-Location $demo.FullName
 '{"name":"folio-demo","private":true}' | Set-Content .\package.json -Encoding utf8
-pnpm add --ignore-workspace --prefer-offline "$env:TEMP/liu423-folio-mcp-0.1.0.tgz"
+pnpm add --ignore-workspace --prefer-offline "$env:TEMP/liu423-folio-mcp-0.1.1.tgz"
 Copy-Item .\node_modules\@liu423\folio-mcp\fixtures\sample-vault .\demo-vault -Recurse
 pnpm exec folio-mcp install --workspace .\demo-vault
 codex -C .\demo-vault
