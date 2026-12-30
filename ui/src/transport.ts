@@ -48,7 +48,7 @@ function browserTransport(): Transport {
 }
 
 async function appTransport(): Promise<Transport> {
-  const app = new App({ name: 'Folio Studio', version: '0.1.1' });
+  const app = new App({ name: 'Folio Studio', version: '0.2.0' });
   let initialSlug: string | undefined;
   let listener: ((slug?: string) => void) | undefined;
   app.ontoolinput = ({ arguments: args }) => {
