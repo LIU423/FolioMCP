@@ -41,14 +41,14 @@ def test_studio(root, url, screenshots):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, executable_path=str(CHROME))
         print('Windows Chrome', browser.version, flush=True)
-        page = browser.new_page(viewport={'width': 1400, 'height': 900})
+        page = browser.new_page(viewport={'width': 1400, 'height': 900}, locale='en-US')
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(url)
         first = rendered_after(page, 0)
         assert page.get_by_role('img', name='Document page 1').count() == 1
         page.screenshot(path=str(screenshots / 'folio-studio-desktop.png'))
-        narrow = browser.new_page(viewport={'width': 420, 'height': 850})
+        narrow = browser.new_page(viewport={'width': 420, 'height': 850}, locale='en-US')
         narrow.goto(url)
         rendered_after(narrow, 0)
         assert narrow.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
@@ -56,7 +56,7 @@ def test_studio(root, url, screenshots):
         narrow.close()
 
         slider = page.get_by_role('slider', name='Font size')
-        checkbox = page.get_by_role('checkbox', name='Show skills', exact=True)
+        checkbox = page.locator('.section-node[data-node="skills"] input[type="checkbox"]')
 
         ui_samples = []
         revision = first['revision']

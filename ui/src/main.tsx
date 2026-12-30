@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { textRoles } from '../../src/design.js';
+import { builtInTemplates, documentHasCjk, textRoles } from '../../src/design.js';
 import type { Role } from '../../src/design.js';
 import type { RoleRegion } from '../../src/roles.js';
 import type { Bundle, Edit, LayoutPatch } from '../../src/studio.js';
@@ -21,13 +21,12 @@ import { Library } from './library/Library.js';
 import studioCss from './studio.css?inline';
 import libraryCss from './library/library.css?inline';
 
-const noPages: string[] = [];
 const editor = crypto.randomUUID();
 const initialSlug = new URLSearchParams(location.search).get('slug') ?? undefined;
 
 type TypographyPatch = NonNullable<LayoutPatch['typography']>;
 type RolePatchValue = NonNullable<TypographyPatch[Role]>;
-const clearedRole: RolePatchValue = { zh_hans: null, zh_hant: null, ja: null, en: null, latin: null, cjk: null, size_pt: null, latin_size_pt: null, cjk_size_pt: null };
+const clearedRole: RolePatchValue = { weight: null, zh_hans: null, zh_hant: null, ja: null, en: null, latin: null, cjk: null, size_pt: null, latin_size_pt: null, cjk_size_pt: null };
 
 // Deep-merge debounced patches so concurrent role edits keep sibling fields and
 // roles, while theme changes still replace theme without touching typography.
@@ -51,6 +50,11 @@ function mergeLayoutPatch(base: LayoutPatch, delta: LayoutPatch): LayoutPatch {
   }
   if (base.section_columns || delta.section_columns) {
     next.section_columns = { ...base.section_columns, ...delta.section_columns };
+  }
+  if (base.sidebar_style !== undefined || delta.sidebar_style !== undefined) {
+    next.sidebar_style = delta.sidebar_style === null ? null
+      : base.sidebar_style === null ? delta.sidebar_style
+      : { ...base.sidebar_style, ...delta.sidebar_style };
   }
   if (base.visibility || delta.visibility) {
     next.visibility = { ...base.visibility, ...delta.visibility };
@@ -253,7 +257,8 @@ function Studio({ switchView, locale, setLocale }: {
   }
 
   const preview = bundle?.preview;
-  const builtIn = preview && ['industry-minimal', 'academic-cv'].includes(preview.layout.template);
+  const builtIn = preview && builtInTemplates.includes(preview.layout.template as typeof builtInTemplates[number]);
+  const hasCjk = preview ? documentHasCjk(preview.content, preview.roleRegions?.map(region => region.label)) : false;
   function editSection(id: string, focus = true) {
     setSelected(undefined);
     setActiveSection(id);
@@ -314,8 +319,10 @@ function Studio({ switchView, locale, setLocale }: {
   }
 
   const [sectionId, itemId, bulletId] = selected?.id.split('/') ?? [];
-  const selectedText = preview?.content.sections.find(({ id }) => id === sectionId)
-    ?.items.find(({ id }) => id === itemId)?.bullets.find(({ id }) => id === bulletId)?.text;
+  const selectedItem = preview?.content.sections.find(({ id }) => id === sectionId)
+    ?.items.find(({ id }) => id === itemId);
+  const selectedLine = selectedItem?.bullets.find(({ id }) => id === bulletId);
+  const selectedText = selectedLine?.text;
 
   return <div className="studio">
       <Toolbar switchView={switchView} slug={bundle?.slug} variants={bundle?.variants ?? []} mode={preview?.content.mode}
@@ -358,6 +365,7 @@ function Studio({ switchView, locale, setLocale }: {
                   window.addEventListener('blur', finish);
                 }}>
               <StyleControls key={`style-${bundle?.slug}`} layout={preview.layout} lang={preview.content.lang}
+                hasCjk={hasCjk}
                 editor={{ draft, setDraft, save: value => save({}, undefined, value), stamp: bundle?.draftStamp }}
                 availableFonts={preview.availableFonts} academic={preview.content.mode === 'academic_cv'}
                 styles={preview.roleStyles} regions={preview.roleRegions} target={roleTarget} busy={saving}
@@ -367,6 +375,7 @@ function Studio({ switchView, locale, setLocale }: {
                 diagnostics={preview.columnDiagnostics} busy={saving}
                 change={id => editSection(id, false)} patch={save} />}
               {selected && selectedText && bundle?.slug && <SelectionBridge slug={bundle.slug} selected={{ ...selected, text: selectedText }}
+                source={{ card: selectedItem?.card_id, refs: selectedLine?.fact_refs ?? [], stamp: bundle.draftStamp }}
                 context={transport?.context} report={setNotice} />}
               <DensityControls key={bundle?.slug} layout={preview.layout} busy={saving} patch={scheduleLayout} />
               </fieldset>
@@ -381,7 +390,7 @@ function Studio({ switchView, locale, setLocale }: {
             </fieldset>
           </aside>}
         </div>
-        <SvgPreview key={bundle?.slug} pages={preview?.pages ?? noPages} revision={bundle?.revision ?? 0}
+        <SvgPreview key={bundle?.slug} pages={preview?.pages} revision={bundle?.revision ?? 0}
           roleRegions={preview?.roleRegions} selectedRoleId={roleTarget?.id} selectRole={pickRoleRegion}
           section={activeSection} editSection={editSection}
           headings={builtIn ? preview.headings?.map(h => ({ ...h,

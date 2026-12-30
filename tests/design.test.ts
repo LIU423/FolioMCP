@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { contrastOnPaper, readingPreset, resolveDesign } from '../src/design.js';
+import { contrastOnPaper, documentHasCjk, readingPreset, resolveDesign } from '../src/design.js';
 import { VariantLayoutSchema } from '../src/schema.js';
 import { layoutPatchSchema } from '../src/studio.js';
 
@@ -9,6 +9,28 @@ test('legacy layouts are not restyled or assigned a theme on read', () => {
   expect(resolveDesign(undefined, 'en')).toBeUndefined();
   expect(resolveDesign({ style: 'legacy' }, 'zh')).toBeUndefined();
   expect(layoutPatchSchema.safeParse({ template: 'other' }).success).toBe(false);
+  expect(layoutPatchSchema.safeParse({ template: '../industry-minimal' }).success).toBe(false);
+  expect(layoutPatchSchema.safeParse({ template: 'industry-minimal' }).success).toBe(true);
+  expect(layoutPatchSchema.safeParse({ template: 'academic-cv' }).success).toBe(true);
+});
+
+test('documentHasCjk detects Chinese variants and embedded CJK glyphs without flagging pure English', () => {
+  const english = {
+    lang: 'en' as const,
+    sections: [{ id: 'projects', title: 'Projects', kind: 'project', items: [{
+      id: 'demo', title: 'Sample Gallery', bullets: [{ id: 'b1', text: 'Sorted 12 sample images.' }],
+    }] }],
+  };
+  expect(documentHasCjk(english)).toBe(false);
+  expect(documentHasCjk(english, ['Sample Name'])).toBe(false);
+  expect(documentHasCjk(english, ['示例姓名'])).toBe(true);
+  expect(documentHasCjk({ ...english, lang: 'zh' })).toBe(true);
+  expect(documentHasCjk({
+    lang: 'en',
+    sections: [{ id: 'projects', title: 'Projects', kind: 'project', items: [{
+      id: 'jp', title: 'Sample Dictionary', bullets: [{ id: 'b1', text: 'Reviewed 日本語 definitions.' }],
+    }] }],
+  })).toBe(true);
 });
 
 test('Modern and Journal resolve language-specific body, title and fallback families', () => {

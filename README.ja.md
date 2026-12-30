@@ -38,12 +38,20 @@
 ローカルコマンドと MCP に対応したデスクトップ AI アシスタントを開き、**下のプロンプトをそのまま送るだけ**で導入・保管庫作成・接続から最初の資料登録案内まで進められます（手動での導入方法は[インストール](docs/INSTALL.md#install)をご覧ください）：
 
 > FolioMCP（`@liu423/folio-mcp`）を導入して、職務経歴書づくりを始められるように案内してください：
-> 1. Node.js のバージョン（22.22 以上、Node 24 推奨）を確認し、npm から `@liu423/folio-mcp` を導入してください（オフライン等の場合はポータブル版や手元のソースビルドを使用）。
+> 1. Node.js（22.22 以上、24 推奨）を確認し、[ソースからビルド](docs/INSTALL.md#source)してください。以下の `folio-mcp` はリポジトリ直下で `node dist/index.js` に置き換えます。npm 版やポータブル版には新機能が含まれていない場合があります。
 > 2. 自分用の保管庫フォルダーを作る場所を尋ね、確認後に `folio-mcp init <フォルダー>` で初期化してください。
 > 3. `folio-mcp connect <フォルダー> <ホスト名>` で MCP 設定を生成し、既存設定を上書きせずに内容を見せて承認を得てから接続してください。
 > 4. 接続後、Library を開いて最初の手順（経歴資料の PDF / DOCX 登録と募集要項の共有）をわかりやすく案内し、個人とチームの担当を分けた 1 ページの下書きと実測ページ数を提示して、確認後に書き出してください。
 
 別の求人に応募するときは、新しい募集要項と加筆・調整の希望をそのまま伝えるだけです。詳しくは[初期設定と権限の確認](docs/FIRST-DRAFT.md#with-agent)をご覧ください。
+
+### ガイド付きインタビュー
+
+Agent Skills 対応のアシスタントに「`$folio-guided-interview` でプロジェクトの遅延について質問し、調査を省いてここで Markdown にまとめて」と頼みます。単独利用に Vault は不要です。接続後は `folio_interview` で ID を指定して再開し、Library の能力マップで根拠となる事実や経験をたどれます。進捗の保存、事実の変更、指定した原稿の編集、書き出しは個別に承認します。
+
+Studio で一文を選び、インタビューの文脈を送信します。ホストが文脈の更新に対応していない場合はプロンプトをコピーします。
+
+Codex ではローカルサーバーの登録を確認してから `folio-mcp install --workspace <vault_dir>` を実行すると、両方のスキルが入ります。他のホストでは個別に導入します。 [導入](docs/INSTALL.md#guided-interview) · [架空の例](docs/guided-interview-verification.md)
 
 <a name="manual"></a>
 
@@ -52,6 +60,10 @@
 AI への接続は不要です。Library に PDF または DOCX を取り込み、自分で根拠を確認しながら文章を書き、Studio でレイアウトを整えられます。詳しくは[手動での作成手順](docs/FIRST-DRAFT.md#by-hand)をご覧ください。
 
 ### Studio で細部まで調整して仕上げる
+
+原稿の `slug` を指定して `folio_render` を呼ぶよう依頼します。MCP Apps 対応ホストでは Studio が埋め込み表示されます。それ以外ではサーバーの稼働中に同じ端末で `preview_url` を開きます。手動編集や別ウィンドウには `folio-mcp library <vault_dir>` または `folio-mcp studio <vault_dir> <slug>` を実行し、プロセスを起動したままにします。 Studio コマンドに `--json` を付けると URL と接続情報を取得できます。
+
+Swiss 履歴書プリセットで Poppins の組み合わせ、1 ページ用のコンパクトなレイアウト、左サイドバーを試せます。余白の見出し幅やサイドバー専用のフォントと背景を調整できます。
 
 数字や担当範囲を原本と照合し、プレビューやアウトラインから文章の直接編集、順序変更、**見出し帯（セクションバンド）**の切り替え、スタイルや言語別の書体・文字サイズ・段組みまで自在にカスタマイズできます。編集のたびに組版後の実測ページ数が表示され、就職用は 1 ページで PDF 書き出し、研究用 CV は複数ページに対応します。
 
@@ -99,6 +111,7 @@ AI への接続は不要です。Library に PDF または DOCX を取り込み�
 <summary>組版とフォントについて</summary>
 
 - [Typst](https://typst.app/) と [MCP](https://modelcontextprotocol.io/) を使用しています。[Typst-CV-Resume](https://github.com/jxpeng98/Typst-CV-Resume) と [RenderCV](https://github.com/rendercv/rendercv) のレイアウトを参考にしました。
+- Swiss レイアウトは [ADA Swiss 履歴書テンプレート](https://github.com/alfajrd/ada-application-templates) の余白見出しを参考にしました。初期の英語組版調査を行った Antigravity と、書体を制作した [Indian Type Foundry](https://github.com/itfoundry/Poppins) および Adobe に感謝します。
 - おすすめのオープンソース和文・中文フォント：[BIZ UD Gothic / Mincho](https://github.com/googlefonts/morisawa-biz-ud-gothic)、[Noto CJK（JP·SC·TC）](https://github.com/notofonts/noto-cjk)、[LXGW WenKai](https://github.com/lxgw/LxgwWenKai)、[LXGW Neo XiHei](https://github.com/lxgw/LxgwNeoXiHei)、[LXGW Neo ZhiSong](https://github.com/lxgw/LxgwNeoZhiSong)、[LXGW 975 Gothic](https://github.com/lxgw/Lxgw975Gothic)。
 - おすすめのオープンソース欧文フォント：[Source Sans 3](https://github.com/adobe-fonts/source-sans)、[Source Serif 4](https://github.com/adobe-fonts/source-serif)、[IBM Plex Sans](https://github.com/IBM/plex)、[Inter](https://github.com/rsms/inter)。
 - いずれも任意でローカル導入するフォントであり、リポジトリ・npm パッケージ・ポータブル版には同梱していません。

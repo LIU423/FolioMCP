@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { installCodex } from '../plugin/install.js';
-import { startBridge } from './bridge-http.js';
+import { browserPreviewAccess, startBridge } from './bridge-http.js';
 import { localFolder } from './library-materials.js';
 import { createStudio, slugSchema } from './studio.js';
 import { connection, createDemo, quickstart, version } from './onboarding.js';
@@ -29,7 +29,7 @@ const usage = `FolioMCP
   folio-mcp fork <vault_dir> <source_slug> <new_slug>
   folio-mcp extract <vault_dir> <raw_file> [--pages RANGE] [--query TEXT]
   folio-mcp render <vault_dir> <slug>
-  folio-mcp studio <vault_dir> <slug>
+  folio-mcp studio <vault_dir> <slug> [--json]
   folio-mcp export <vault_dir> <slug>
   folio-mcp init <vault_dir>
   folio-mcp library <vault_dir>
@@ -113,7 +113,10 @@ async function main(args: string[]) {
     console.log(`Initialized Folio vault at ${path}`);
     return;
   }
-  if ((command === 'library' && flags.length === 1) || (command === 'studio' && flags.length === 2)) {
+  if ((command === 'library' && flags.length === 1) || (command === 'studio' && flags.length >= 2)) {
+    const machineReadable = command === 'studio' && parseArgs({
+      args: flags.slice(2), options: { json: { type: 'boolean' } },
+    }).values.json;
     const root = resolve(flags[0]);
     const slug = command === 'studio' ? slugSchema.parse(flags[1]) : undefined;
     await Promise.all([localFolder(root, 'cards'), localFolder(root, 'raw')]);
@@ -122,7 +125,10 @@ async function main(args: string[]) {
       await studio.ready;
       if (slug && !(await listVariants(root)).includes(slug)) throw new Error('Unknown variant');
       const bridge = await startBridge(root, studio);
-      console.log(slug ? bridge.url(slug) : bridge.libraryUrl);
+      const url = slug ? bridge.url(slug) : bridge.libraryUrl;
+      console.log(machineReadable
+        ? JSON.stringify({ slug, url, transport: 'http', ...browserPreviewAccess })
+        : url);
       await new Promise<void>(done => {
         process.once('SIGINT', done);
         process.once('SIGTERM', done);
@@ -173,7 +179,7 @@ async function main(args: string[]) {
     const path = resolve(flags[1]);
     await initVault(path);
     const skill = await installCodex(path, fileURLToPath(import.meta.url));
-    console.log(`Installed Codex MCP server "folio" and skill at ${skill}`);
+    console.log(`Installed Codex MCP server "folio" and skills folio-guided-interview and folio at ${skill}`);
     return;
   }
   throw new Error(usage);

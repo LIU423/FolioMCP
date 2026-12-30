@@ -38,12 +38,20 @@
 打開支援本機指令與 MCP 的桌面 AI 助手，**直接複製下面這段話交給它**，即可完成安裝、建庫、接入並一步步引導你匯入資料開始撰寫履歷（其他安裝方式見[安裝指南](docs/INSTALL.md#install)）：
 
 > 幫我安裝並設定 FolioMCP（`@liu423/folio-mcp`），帶我開始製作履歷：
-> 1. 先檢查我的 Node.js 版本（需 22.22 以上，建議 Node 24），透過 npm 安裝 `@liu423/folio-mcp`（若暫無法連線，請改用攜帶版壓縮包或目前原始碼建置）。
+> 1. 檢查 Node.js（22.22+，建議 24），依[原始碼安裝說明](docs/INSTALL.md#source)建置目前版本。下文的 `folio-mcp` 在原始碼目錄以 `node dist/index.js` 取代。請勿假設 npm 或攜帶版已包含這些更新。
 > 2. 詢問我想把個人資料庫建在哪個獨立資料夾，確認後執行 `folio-mcp init <資料夾>` 建立空庫。
 > 3. 執行 `folio-mcp connect <資料夾> <目前宿主名>` 產生 MCP 設定，先給我看過確認再加入，不覆蓋原有設定。
 > 4. 接通後開啟 Library，並清楚告訴我第一步如何匯入我的經歷資料（PDF / DOCX 或文字）與目標職缺說明，接著幫我依職缺選材寫一頁履歷、分清個人與團隊貢獻，實測頁數並交給我審閱後再匯出。
 
 已有資料庫準備投遞下一個職缺時，直接附上職缺說明與修改意見即可。詳見[初次設定與授權](docs/FIRST-DRAFT.md#with-agent)。
+
+### 引導式訪談
+
+在支援 Agent Skills 的助手中說「用 `$folio-guided-interview` 追問一次專案延期，略過調研，在對話中給我 Markdown 摘要」。獨立使用無需 Vault。接入後，用 `folio_interview` 依 ID 續談，在 Library 的能力圖中從能力追溯到事實和經歷。儲存進度、寫入事實、修改指定版本與匯出分別授權。
+
+在 Studio 選取一句話，傳送訪談上下文，宿主不支援上下文更新時可複製提示詞。
+
+在 Codex 中，確認允許註冊本機服務後，執行 `folio-mcp install --workspace <vault_dir>` 安裝兩個 Skill。其他宿主請依安裝說明另裝 Skill。 [安裝](docs/INSTALL.md#guided-interview) · [合成範例](docs/guided-interview-verification.md)
 
 <a name="manual"></a>
 
@@ -52,6 +60,10 @@
 不想連接 AI？打開 Library 匯入 PDF 或 DOCX，自行查核事實、選材撰稿，再到 Studio 排版即可。詳見[手動建庫步驟](docs/FIRST-DRAFT.md#by-hand)。
 
 ### 在 Studio 自由客製並定稿
+
+請助手用目標版本的 `slug` 呼叫 `folio_render`。支援 MCP Apps 的宿主可直接內嵌 Studio。一般用戶端可在服務執行期間用同機瀏覽器開啟回傳的 `preview_url`。手動編輯或需要獨立視窗時，執行 `folio-mcp library <vault_dir>` 或 `folio-mcp studio <vault_dir> <slug>`，保持程序執行。 加上 `--json` 可取得網址和連線資訊。
+
+展開 Swiss 履歷預設，試用 Poppins 字型組合、一頁緊緻版或左側欄。可調整頁邊標題寬度，或單獨設定側欄字型與背景。
 
 對照原始資料確認數字與分工，直接在畫布和大綱裡編輯文字、調順序，也可切換風格、開啟**欄位色帶**、為各區標題與內文獨立調整多語字型、字級或單雙欄。每次調整都會即時重排並顯示實際頁數：求職履歷須剛好一頁才能匯出 PDF，學術 CV 可保留多頁。
 
@@ -99,6 +111,7 @@
 <summary>排版與字型致謝</summary>
 
 - 使用 [Typst](https://typst.app/) 與 [MCP](https://modelcontextprotocol.io/)；排版參考 [Typst-CV-Resume](https://github.com/jxpeng98/Typst-CV-Resume) 與 [RenderCV](https://github.com/rendercv/rendercv)。
+- Swiss 英文版式參考了 [ADA Swiss 履歷範本](https://github.com/alfajrd/ada-application-templates) 的頁邊章節網格。感謝 Antigravity 的早期英文排版研究，以及 [Indian Type Foundry](https://github.com/itfoundry/Poppins) 與 Adobe 的字型設計。
 - 推薦搭配的開源中／日文字型：[霞鶩文楷（LXGW WenKai）](https://github.com/lxgw/LxgwWenKai)、[霞鶩新晰黑（LXGW Neo XiHei）](https://github.com/lxgw/LxgwNeoXiHei)、[霞鶩新致宋（LXGW Neo ZhiSong）](https://github.com/lxgw/LxgwNeoZhiSong)、[霞鶩 975 黑（LXGW 975 Gothic）](https://github.com/lxgw/Lxgw975Gothic)、[Noto CJK（SC·TC·JP）](https://github.com/notofonts/noto-cjk) 及 [BIZ UD Gothic / Mincho](https://github.com/googlefonts/morisawa-biz-ud-gothic)。
 - 推薦搭配的開源西文字型：[Source Sans 3](https://github.com/adobe-fonts/source-sans)、[Source Serif 4](https://github.com/adobe-fonts/source-serif)、[IBM Plex Sans](https://github.com/IBM/plex) 及 [Inter](https://github.com/rsms/inter)。
 - 上述皆為可選本機字型，未隨儲存庫、npm 套件或攜帶包分發。

@@ -53,7 +53,12 @@ async function withDocument<T>(root: string, slug: string,
       if ((await lstat(join(custom, file))).isFile()) await cp(join(custom, file), join(templates, file));
     }
     // User text is serialized as data and rendered through Typst text(), never evaluated as markup.
-    const design = resolveDesign(layout.theme, content.lang);
+    const structuredLayout = layout.template === 'industry-minimal'
+      && (layout.section_heading === 'margin' || layout.section_heading === 'sidebar');
+    const theme = structuredLayout && (!layout.theme || layout.theme.style === 'legacy')
+      ? { style: 'modern' } as const
+      : layout.theme;
+    const design = resolveDesign(theme, content.lang);
     const shown = resumeProfile(profile, content);
     const visible = applyVariantLayout(content, layout);
     const organization = reviewResume(visible, shown);
@@ -63,7 +68,7 @@ async function withDocument<T>(root: string, slug: string,
     await writeFile(join(templates, 'data.json'), JSON.stringify({ profile: shown, content: visible, layout, design, roles }));
     const entry = `${layout.template}.typ`;
     // Opt-in styles use the full installed font catalogue, not the reduced legacy cache.
-    const fonts = design || layout.typography || layout.cjk_region || files.some((file) => file.endsWith('.typ')) ? runtime.fontArgs : await builtInFontArgs(runtime.fontArgs);
+    const fonts = design || layout.typography || layout.cjk_region || layout.sidebar_style?.font || files.some((file) => file.endsWith('.typ')) ? runtime.fontArgs : await builtInFontArgs(runtime.fontArgs);
     const args = ['--jobs', '2', '--root', work, '--input', 'data=data.json', ...fonts, join(templates, entry)];
     return await run({ work, args, bin: runtime.bin, budget: getPageBudget(content.mode), margin: layout.margin_mm, templates, entry, content, layout, organization, roles, targets, fonts, catalogArgs: runtime.fontArgs });
   } finally {

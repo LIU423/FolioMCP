@@ -4,7 +4,7 @@
 
 // Pair adjacent short entries only. Never split a pair, resize text or
 // reorder a later entry to fill a hole. Use the same card for a lone tail.
-#let rows(section, layout, gap, ordinary) = {
+#let rows(section, layout, gap, ordinary, room: none) = {
   let choices = layout.at("section_columns", default: (:))
   if choices.at(section.id, default: 1) != 2 {
     for (index, item) in section.items.enumerate() {
@@ -18,7 +18,7 @@
   // template (bullets, citation link, publication and date), measured at half width.
   let expanded = layout.at("section_pairing", default: (:)).at(section.id, default: "compact") == "expanded"
   let gutter = 8mm
-  let width = (210mm - 2 * layout.margin_mm * 1mm - gutter) / 2
+  let width = ((if room == none { 210mm - 2 * layout.margin_mm * 1mm } else { room }) - gutter) / 2
   let path(item) = section.id + "/" + item.id
   let note(items, reason, field: none) = {
     if sys.inputs.at("outline", default: "") == "yes" {

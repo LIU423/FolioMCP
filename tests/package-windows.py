@@ -18,15 +18,19 @@ RAW_SAMPLE = 'package/fixtures/sample-vault/raw/papers/tidal-notes.pdf'
 def audit_tarball(path):
     with tarfile.open(path, 'r:gz') as archive:
         names = set(archive.getnames())
+        manifest = archive.extractfile('package/package.json')
+        assert manifest is not None
+        package_name = json.load(manifest)['name']
     assert {
         'package/README.md', 'package/package.json', 'package/dist/index.js',
         'package/dist/studio/index.html', 'package/templates/industry-minimal.typ',
-        'package/templates/academic-cv.typ', 'package/plugin/SKILL.md', RAW_SAMPLE,
+        'package/templates/academic-cv.typ', 'package/plugin/SKILL.md', 'package/plugin/skills/folio-guided-interview/SKILL.md', RAW_SAMPLE,
     } <= names
     assert {name for name in names if name.endswith(('.pdf', '.docx'))} == {RAW_SAMPLE}
     for name in names:
         assert not {'.folio', 'exports', '.env', '.npmrc', 'auth.json', 'config.toml'} & set(PurePosixPath(name).parts)
     print(f'Pack manifest verified ({len(names)} entries).', flush=True)
+    return package_name
 
 
 class McpClient:
@@ -72,7 +76,7 @@ def pdf_info(path, cwd):
     return json.loads(result)
 
 
-def test_installed(tarball, codex, root):
+def test_installed(tarball, codex, root, package_name):
     pnpm = shutil.which('pnpm.cmd')
     assert pnpm, 'Windows pnpm.cmd is required.'
     env = {key: value for key, value in os.environ.items()
@@ -88,7 +92,7 @@ def test_installed(tarball, codex, root):
     start = time.perf_counter()
     subprocess.run([pnpm, '--dir', str(workspace), 'add', '--ignore-workspace', '--prefer-offline', str(tarball)],
                    cwd=workspace, env=env, check=True, timeout=150)
-    installed = workspace / 'node_modules' / 'folio-mcp'
+    installed = workspace / 'node_modules' / package_name
     vault = workspace / 'demo vault'
     shutil.copytree(installed / 'fixtures' / 'sample-vault', vault)
     subprocess.run([pnpm, '--dir', str(workspace), 'exec', 'folio-mcp', 'install', '--workspace', str(vault)],
@@ -97,7 +101,11 @@ def test_installed(tarball, codex, root):
                                                      cwd=vault, env=env, encoding='utf-8'))
     assert any(Path(argument).resolve() == (installed / 'dist' / 'index.js').resolve() for argument in configured['transport']['args'])
     assert str(vault) in configured['transport']['args']
-    assert (vault / '.agents' / 'skills' / 'folio' / 'SKILL.md').is_file()
+    guided = Path('folio-guided-interview') / 'SKILL.md'
+    standalone = root / 'standalone' / '.agents' / 'skills' / guided.parent
+    shutil.copytree(installed / 'plugin' / 'skills' / guided.parent, standalone)
+    assert (standalone / 'SKILL.md').read_bytes() == (vault / '.agents' / 'skills' / guided).read_bytes()
+    assert (vault / '.agents' / 'skills' / 'folio' / 'SKILL.md').read_bytes() == (installed / 'plugin' / 'SKILL.md').read_bytes()
 
     with subprocess.Popen([configured['transport']['command'], *configured['transport']['args']],
                           cwd=vault, env={**env, **configured['transport']['env']}, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -107,7 +115,7 @@ def test_installed(tarball, codex, root):
             mcp.connect()
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(headless=True, executable_path=BROWSER)
-                page = browser.new_page()
+                page = browser.new_page(locale='en-US')
                 for slug, pages in MODES.items():
                     rendered = mcp.tool('folio_render', slug)
                     assert rendered['page_count'] == pages
@@ -145,6 +153,6 @@ if __name__ == '__main__':
     parser.add_argument('--codex', required=True)
     args = parser.parse_args()
     tarball = args.tarball.resolve()
-    audit_tarball(tarball)
+    package_name = audit_tarball(tarball)
     with tempfile.TemporaryDirectory(prefix='folio-m5-package-') as directory:
-        test_installed(tarball, args.codex, Path(directory))
+        test_installed(tarball, args.codex, Path(directory), package_name)

@@ -38,12 +38,20 @@ Each experience card separates personal, team and project claims alongside sourc
 Open any desktop AI assistant with local command and MCP support (such as Codex, Claude Code, Antigravity or WorkBuddy) and **paste this prompt** to install FolioMCP, create your library, connect MCP after your confirmation and guide your first résumé (see [Install guide](docs/INSTALL.md#install) for manual options):
 
 > Please install and set up FolioMCP (`@liu423/folio-mcp`) and guide me through making my résumé:
-> 1. Check my Node.js version (22.22+ required, Node 24 recommended) and install `@liu423/folio-mcp` via npm (or fall back to a portable release archive / local checkout if offline).
+> 1. Check Node.js (22.22+, preferably 24) and [build this checkout](docs/INSTALL.md#source). Run `node dist/index.js` from the repository root in place of `folio-mcp` below. npm and portable releases may lack these changes.
 > 2. Ask where to create my personal Vault folder outside any code repo, then run `folio-mcp init <folder>`.
 > 3. Run `folio-mcp connect <folder> <host>` and show me the MCP configuration for approval before adding it, without overwriting existing settings.
 > 4. Once connected, open Library and tell me clearly what to do first—uploading my background records (PDF, DOCX or notes) and sharing a job description—then draft a tailored one-page résumé distinguishing my work from the team’s, check the page count, and wait for my review before exporting.
 
 For later applications, simply share the new job brief and any feedback on what to emphasize or expand. See [setup and permissions](docs/FIRST-DRAFT.md#with-agent).
+
+### Guided interview
+
+In an Agent Skills host, ask “Use `$folio-guided-interview` to ask me about a project delay. Skip research and give me a Markdown summary here.” No Vault is needed. Once connected, use `folio_interview` to resume by ID and follow a capability in Library back to supporting claims and experiences. Approve progress saves, fact changes, edits to a specific draft and export separately.
+
+Select a sentence in Studio and send the interview context. Copy the prompt if your host lacks context updates.
+
+For Codex, approve local server registration before running `folio-mcp install --workspace <vault_dir>` to install both skills. For other hosts, install the skills separately. [Setup](docs/INSTALL.md#guided-interview) · [Synthetic walkthrough](docs/guided-interview-verification.md)
 
 <a name="manual"></a>
 
@@ -52,6 +60,10 @@ For later applications, simply share the new job brief and any feedback on what 
 No AI required. Open Library to import a PDF or DOCX, verify your own claims, draft your content and lay it out in Studio. See the [manual walkthrough](docs/FIRST-DRAFT.md#by-hand).
 
 ### Customize and finalize in Studio
+
+Ask the assistant to call `folio_render` with the draft’s `slug`. MCP Apps hosts can embed Studio directly. Otherwise open the returned `preview_url` on the same machine while the server runs. For manual editing or a separate window, run `folio-mcp library <vault_dir>` or `folio-mcp studio <vault_dir> <slug>` and keep the process running. Append `--json` to the Studio command for the URL and connection details.
+
+Open Swiss résumé presets to try Poppins pairings, a compact one-page layout or a left sidebar. Adjust the margin heading width or set the sidebar font and background independently.
 
 Check figures and credit against your sources. Edit wording directly in the canvas and outline, reorder entries, toggle **section bands**, switch document styles, and customize fonts, sizes and columns per role and per script. Each change reports the real compiled page count: job résumés must fit exactly one page for PDF export, while academic CVs can span several pages.
 
@@ -99,6 +111,7 @@ Document extraction, ordinary search and PDF typesetting all run locally on your
 <summary>Typesetting and font credits</summary>
 
 - Powered by [Typst](https://typst.app/) and [MCP](https://modelcontextprotocol.io/). Layouts draw on [Typst-CV-Resume](https://github.com/jxpeng98/Typst-CV-Resume) and [RenderCV](https://github.com/rendercv/rendercv).
+- The Swiss résumé layout draws on the margin headings of the [ADA Swiss résumé template](https://github.com/alfajrd/ada-application-templates). Thanks to Antigravity for the initial English typography study and to [Indian Type Foundry](https://github.com/itfoundry/Poppins) and Adobe for the typefaces.
 - Recommended open-source CJK fonts: [LXGW WenKai](https://github.com/lxgw/LxgwWenKai), [LXGW Neo XiHei](https://github.com/lxgw/LxgwNeoXiHei), [LXGW Neo ZhiSong](https://github.com/lxgw/LxgwNeoZhiSong), [LXGW 975 Gothic](https://github.com/lxgw/Lxgw975Gothic), [Noto CJK (SC·TC·JP)](https://github.com/notofonts/noto-cjk), and [BIZ UD Gothic / Mincho](https://github.com/googlefonts/morisawa-biz-ud-gothic).
 - Recommended open-source Latin fonts: [Source Sans 3](https://github.com/adobe-fonts/source-sans), [Source Serif 4](https://github.com/adobe-fonts/source-serif), [IBM Plex Sans](https://github.com/IBM/plex), and [Inter](https://github.com/rsms/inter).
 - All fonts above are optional local installs and are not bundled with the repository, npm package or portable archives.

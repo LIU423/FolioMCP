@@ -27,10 +27,10 @@ try {
   }));
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(({ name }) => name).sort(),
-    ['folio_export', 'folio_extract_raw', 'folio_inspect', 'folio_render']);
+    ['folio_export', 'folio_extract_raw', 'folio_inspect', 'folio_interview', 'folio_render']);
   const tokens = getEncoding('o200k_base').encode(JSON.stringify(tools)).length;
   assert.ok(tokens < 800);
-  console.log('Four stdio MCP tools, schema tokens:', tokens);
+  console.log('Five stdio MCP tools, schema tokens:', tokens);
 
   async function call(name: string, args: Record<string, unknown> = {}, failure = false) {
     const result = await client.callTool({ name, arguments: args });
@@ -129,6 +129,15 @@ try {
     const rendered = JSON.parse(await call('folio_render', { slug }));
     assert.equal(rendered.page_count, pages);
     assert.equal(rendered.status, 'ok');
+    const renderUi = tools.find(({ name }) => name === 'folio_render')?._meta?.ui;
+    assert.deepEqual(renderUi, { resourceUri: 'ui://folio-studio/index.html' });
+    assert.deepEqual(rendered.studio, {
+      slug, resource_uri: 'ui://folio-studio/index.html',
+      browser_fallback: { network: 'loopback', lifetime: 'server-process' },
+    });
+    const previewUrl = new URL(rendered.preview_url);
+    assert.equal(previewUrl.hostname, '127.0.0.1');
+    assert.equal(previewUrl.searchParams.get('slug'), slug);
     const archived = JSON.parse(await call('folio_export', { slug, jd_text: 'Synthetic role' }));
     assert.equal(await readFile(archived.jd, 'utf8'), 'Synthetic role');
     const extracted = await extractText(new Uint8Array(await readFile(archived.pdf)), { mergePages: true });

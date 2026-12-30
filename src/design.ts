@@ -7,11 +7,34 @@ export const latinFaces = ['Segoe UI', 'Calibri', 'Arial', 'Constantia', 'Cambri
 export const cjkFaces = ['Noto Sans SC', 'Noto Serif SC', 'Microsoft YaHei', 'SimSun', 'LXGW WenKai',
   'LXGW Neo XiHei Plus', 'LXGW Neo ZhiSong Plus', 'LXGW 975 Hei SC 400W',
   'Noto Sans TC', 'Noto Serif TC', 'Noto Sans JP', 'Noto Serif JP', 'IBM Plex Sans JP'] as const;
+export const builtInTemplates = ['industry-minimal', 'academic-cv'] as const;
 export const styles = ['modern', 'journal', 'journal-ruled'] as const;
 
 export const textRoles = ['name', 'contact', 'homepage', 'section', 'title', 'subtitle', 'date',
   'citation_title', 'citation_label', 'bullet'] as const;
 export type Role = typeof textRoles[number];
+
+const cjkScript = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+export function hasCjkScript(text?: string): boolean {
+  return Boolean(text && cjkScript.test(text));
+}
+export function documentHasCjk(
+  content: Pick<VariantContent, 'lang' | 'sections'>,
+  extraTexts: readonly (string | undefined)[] = [],
+): boolean {
+  if (content.lang === 'zh') return true;
+  if (extraTexts.some(hasCjkScript)) return true;
+  for (const section of content.sections) {
+    if (hasCjkScript(section.title)) return true;
+    for (const item of section.items) {
+      if (hasCjkScript(item.title) || hasCjkScript(item.subtitle) || hasCjkScript(item.date)) return true;
+      if (item.citation && (hasCjkScript(item.citation.title) || hasCjkScript(item.citation.label))) return true;
+      if (item.publication && (hasCjkScript(item.publication.venue) || item.publication.authors.some(hasCjkScript))) return true;
+      if (item.bullets.some(bullet => hasCjkScript(bullet.text))) return true;
+    }
+  }
+  return false;
+}
 
 // Opt-in density presets. Never silently overwrite page values in an existing file.
 export function readingPreset(style: typeof styles[number], lang: VariantContent['lang']) {

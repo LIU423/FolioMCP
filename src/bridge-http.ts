@@ -11,6 +11,10 @@ import { slugSchema } from './studio.js';
 import type { Studio } from './studio.js';
 
 export const studioUri = 'ui://folio-studio/index.html';
+export const browserPreviewAccess = {
+  network: 'loopback',
+  lifetime: 'server-process',
+} as const;
 export const readStudioHtml = () => readFile(new URL('../dist/studio/index.html', import.meta.url), 'utf8');
 
 function json(res: ServerResponse, status: number, data: unknown) {
@@ -28,8 +32,7 @@ async function readBody(req: IncomingMessage) {
   return JSON.parse(body);
 }
 
-export async function startBridge(root: string, studio: Studio) {
-  const library = createLibrary(root);
+export async function startBridge(root: string, studio: Studio, library = createLibrary(root)) {
   const token = randomBytes(24).toString('base64url');
   let origin: string;
   let host: string;
@@ -58,6 +61,14 @@ export async function startBridge(root: string, studio: Studio) {
       }
       if (req.method === 'GET' && url.pathname === '/api/library') {
         json(res, 200, await library.list());
+      } else if (req.method === 'POST' && url.pathname === '/api/library/capability') {
+        json(res, 200, await library.capability(await readBody(req)));
+      } else if (req.method === 'POST' && url.pathname === '/api/library/private-assessments') {
+        json(res, 200, await library.privateAssessments(await readBody(req)));
+      } else if (req.method === 'POST' && url.pathname === '/api/library/facts') {
+        json(res, 200, await library.facts(await readBody(req)));
+      } else if (req.method === 'POST' && url.pathname === '/api/library/desk') {
+        json(res, 200, await library.desk(await readBody(req)));
       } else if (req.method === 'POST' && url.pathname === '/api/library/save') {
         json(res, 200, await library.save(await readBody(req)));
       } else if (req.method === 'POST' && url.pathname === '/api/library/evidence') {

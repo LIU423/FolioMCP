@@ -37,7 +37,7 @@ for (const name of names) {
         /^dist\/(?:[\w.-]+\.(?:js|ts)|studio\/index\.html)$/.test(leaf)))
     throw Error('Unexpected product archive entry: ' + name);
 }
-for (const file of ['dist/index.js', 'dist/studio/index.html', 'plugin/QUICKSTART.md', 'fixtures/sample-vault/profile.yaml']) {
+for (const file of ['dist/index.js', 'dist/studio/index.html', 'plugin/QUICKSTART.md', 'plugin/SKILL.md', 'plugin/skills/folio-guided-interview/SKILL.md', 'fixtures/sample-vault/profile.yaml']) {
   if (!names.includes('package/' + file)) throw Error('Missing file: ' + file);
 }
 for (const name of ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml'])

@@ -35,7 +35,7 @@ const patch = {
   typography: { name: { cjk: 'Microsoft YaHei', size_pt: 24 }, title: { latin: 'Times New Roman', size_pt: 12.5 },
     section: { size_pt: 15 }, subtitle: { cjk_size_pt: 14, latin_size_pt: 10 }, bullet: { latin: 'Arial', size_pt: 11 },
     date: { size_pt: 10 } },
-};
+} as const;
 async function inspectPreview(tag: string) {
   const [svg, pdf] = await Promise.all([compilePreview(root, slug), compilePdf(root, slug)]);
   assert.equal(svg.pages.length, pdf.pageCount);
@@ -111,6 +111,61 @@ try {
   const long = await inspectPreview('long');
   const wrapped = long.svg.roleRegions.filter(r => r.node === 'career/tide' && r.role === 'subtitle');
   assert.ok(wrapped.length > 1 && new Set(wrapped.map(r => r.id)).size === 1);
+  const swissLayout: VariantLayout = {
+    ...layout, ...patch, section_heading: 'margin', margin_rail_mm: 20,
+    typography: { ...patch.typography, section: { ...patch.typography.section, en: 'Poppins', weight: 'semibold' } },
+  };
+  // Open the existing on-disk format through Studio and compare actual Typst geometry and glyphs.
+  await write(join(folder, 'layout.yaml'), swissLayout);
+  const swiss = await inspectPreview('Swiss');
+  const swissStudio = createStudio(root);
+  try {
+    await swissStudio.ready;
+    const bundled = await swissStudio.bundle(slug);
+    assert.equal(bundled.error, undefined);
+    assert.equal(bundled.preview?.layout.section_heading, 'margin');
+    assert.equal(bundled.preview?.layout.margin_rail_mm, 20);
+    assert.equal(bundled.preview?.layout.typography?.section?.weight, 'semibold');
+  } finally { await swissStudio.close(); }
+  const titleInset = (preview: typeof swiss.svg) => preview.roleRegions.find(r => r.id === 'title:career/tide')!.inset;
+  await write(join(folder, 'layout.yaml'), { ...swissLayout, margin_rail_mm: 28 });
+  const wideRail = await compilePreview(root, slug);
+  // Crossing 22 mm also widens the rail gutter by 0.5 mm.
+  const shift = titleInset(wideRail) - titleInset(swiss.svg);
+  assert.ok(Math.abs(shift - 100 * 8.5 / 210) < 0.1, 'Measured rail shift: ' + shift);
+  if (swiss.svg.availableFonts?.includes('Poppins')) {
+    await write(join(folder, 'layout.yaml'), {
+      ...swissLayout,
+      typography: { ...swissLayout.typography, section: { ...swissLayout.typography!.section, weight: 'bold' } },
+    });
+    const bold = await compilePreview(root, slug);
+    assert.notEqual(bold.pages[0], swiss.svg.pages[0], 'Typst uses the stored heading weight');
+  }
+  const region = (id: string) => swiss.svg.roleRegions.find(r => r.id === id)!;
+  assert.ok(region('section:career').inset + 10 < region('title:career/tide').inset);
+  assert.ok(region('subtitle:career/tide'));
+  assert.ok(region('title:refs/y').inset > region('title:refs/x').inset);
+  await write(join(folder, 'layout.yaml'), {
+    ...layout, ...patch, section_heading: 'sidebar', sidebar_width_mm: 54, sidebar_sections: ['refs'],
+    sidebar_style: { background: '#eef3f2', font: 'Arial', font_size_pt: 9.5, line_leading_em: 0.55, title_weight: 'semibold', body_weight: 'regular' },
+  });
+  const side = await inspectPreview('Sidebar');
+  const sideRegion = (id: string) => side.svg.roleRegions.find(r => r.id === id)!;
+  assert.ok(sideRegion('section:refs').inset < sideRegion('section:career').inset);
+  assert.ok(sideRegion('title:refs/x').inset < sideRegion('title:career/tide').inset);
+  assert.ok(side.svg.pages[0].toLowerCase().includes('#eef3f2'));
+  await write(join(folder, 'layout.yaml'), { ...layout, ...patch, section_heading: 'margin' });
+  const more = structuredClone(content);
+  const entry = more.sections[0].items[0];
+  more.sections[0].items = Array.from({ length: 18 }, (_, i) => ({
+    ...entry, id: 'repeat-' + i, title: 'Swiss entry ' + i,
+  }));
+  await write(join(folder, 'content.yaml'), more);
+  const multi = await compilePreview(root, slug);
+  assert.ok(multi.pages.length > 1);
+  for (const item of more.sections[0].items) {
+    assert.ok(multi.roleRegions.find(r => r.id === 'title:career/' + item.id));
+  }
   content.resume = { audience: 'campus' };
   await write(join(folder, 'content.yaml'), content);
   await write(join(folder, 'layout.yaml'), { ...layout, ...patch, theme: { style: 'legacy' } });

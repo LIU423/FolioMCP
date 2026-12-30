@@ -4,6 +4,20 @@
 
 Requires **Node.js 22.22+** ([Node.js 24](https://nodejs.org/) recommended). The first render automatically fetches the pinned official Typst binary if missing; for offline use, install Typst in advance and put it on `PATH` or set `FOLIO_TYPST_BIN`.
 
+<a id="guided-interview"></a>
+
+## 引导式访谈 · Guided interview
+
+**独立使用。** 将 [folio-guided-interview 目录](../plugin/skills/folio-guided-interview)复制到支持 Agent Skills 的宿主项目技能目录。Codex 项目使用 `.agents/skills/folio-guided-interview/SKILL.md`。在该项目开启对话，发送「用 $folio-guided-interview 从一次项目延期开始，跳过调研，在对话中给我 Markdown 摘要。」独立使用无需 Server、Vault 或 Typst。要开始调研或在本地保存摘要，可分别指定范围和位置。
+
+**完整接入。** 安装 CLI 后，Codex 可用 `folio-mcp install --workspace "<Vault 路径>"` 安装两份 Skill 并注册本地 stdio 服务。该命令会修改所选 Codex 配置，运行前核对目标；做隔离验收时先设置新的 `CODEX_HOME`。其他宿主可用 `folio-mcp connect "<Vault 路径>"` 生成配置，并按宿主方式安装 Skill。从该 Vault 开启对话，使用 `$folio-guided-interview`，提供要继续的访谈 ID 或此前的摘要。Studio 直接传递依赖宿主接收并使用 MCP Apps 上下文；有复制指令的备用入口。
+
+**Standalone.** Copy the same Skill directory into your assistant’s workspace skills directory. Open the workspace and ask “Use $folio-guided-interview to interview me about a project delay. Skip research and give me a Markdown summary here.” The standalone Skill runs without a server, Vault, or Typst.
+
+**With FolioMCP.** The Codex install command above registers stdio and copies both Skills into the Vault workspace. Use a fresh `CODEX_HOME` for isolated testing. For other hosts, use `folio-mcp connect` and install the Skill according to the host’s instructions. Supply the interview ID to resume saved progress or provide your standalone summary for review. Studio handoff requires a host that incorporates MCP Apps context updates into chat.
+
+[合成复现 · Synthetic walkthrough](guided-interview-verification.md)
+
 <a name="install"></a>
 
 ## 方式一：直接让 AI 助手帮你安装并开始（最推荐） · Ask your AI assistant to install & guide you

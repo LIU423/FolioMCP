@@ -28,6 +28,7 @@
     "LICENSE",
     "dist/",
     "plugin/SKILL.md",
+    "plugin/skills/folio-guided-interview/SKILL.md",
     "plugin/QUICKSTART.md",
     "plugin/START.md",
     "plugin/granite.cjs",

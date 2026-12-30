@@ -23,11 +23,15 @@ async function test() {
     const html = (await client.readResource({ uri: 'ui://folio-studio/index.html' })).contents[0].text;
     const calls = [], errors = [], messages = [];
     browser = await chromium.launch({ channel: 'chrome', headless: true });
-    const page = await browser.newPage({ viewport: { width: 360, height: 900 } });
+    const page = await browser.newPage({ locale: 'en-US', viewport: { width: 360, height: 900 } });
     page.setDefaultTimeout(12000);
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/*', route => route.request().url() === 'http://localhost/folio-test'
-      ? route.fulfill({ contentType: 'text/html', body: '<iframe style="width:320px;height:810px;border:0"></iframe>' })
+      ? route.fulfill({
+        contentType: 'text/html',
+        headers: { 'Content-Security-Policy': 'img-src data:' },
+        body: '<iframe sandbox="allow-scripts" style="width:320px;height:810px;border:0"></iframe>',
+      })
       : route.abort());
     await page.goto('http://localhost/folio-test');
     await page.exposeFunction('relay', async msg => {
@@ -59,11 +63,17 @@ async function test() {
     }, { html, slug });
     const app = page.frameLocator('iframe');
     const button = name => app.getByRole('button', { name, exact: true });
-    await app.getByRole('img', { name: 'Document page 1' }).waitFor();
+    const firstPage = app.getByRole('img', { name: 'Document page 1' });
+    await firstPage.waitFor();
+    assert.ok(await firstPage.evaluate(async image => {
+      await image.decode();
+      return image.naturalWidth > 0;
+    }));
+    assert.equal(await app.locator('.page-nav span').textContent(), '1 / 1');
     assert.equal(await app.getByRole('link', { name: 'Library' }).count(), 0);
     assert.equal(await app.locator('html').evaluate(el => el.scrollWidth), 320);
     await button('Layout & outline').click();
-    const control = app.getByRole('checkbox', { name: 'Show skills', exact: true });
+    const control = app.getByRole('checkbox', { name: 'Show Skills', exact: true });
     await control.click();
     await app.locator('.history button:enabled').filter({ hasText: 'Undo' }).waitFor();
     assert.equal(await control.isChecked(), false);

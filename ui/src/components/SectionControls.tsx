@@ -18,6 +18,10 @@ export function SectionControls({ content, layout, section, pairs, diagnostics, 
   const target = content.sections.find(s => s.id === section) ?? content.sections[0];
   if (!target) return null;
   const locked = override ?? !!layout.single_column;
+  const sidebarMode = layout.template === 'industry-minimal' && layout.section_heading === 'sidebar' && !locked;
+  const defaultSide = (kind?: string) => kind === 'skills' || kind === 'languages' || kind === 'education';
+  const sideList = layout.sidebar_sections ?? content.sections.filter(s => defaultSide(s.kind)).map(s => s.id);
+  const inSidebar = sideList.includes(target.id);
   const paired = !locked && layout.section_columns?.[target.id] === 2;
   const compact = layout.section_pairing?.[target.id] !== 'expanded';
   const diag = diagnostics?.find(d => d.section === target.id);
@@ -38,6 +42,17 @@ export function SectionControls({ content, layout, section, pairs, diagnostics, 
         {content.sections.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}
       </select>
     </label>
+    {sidebarMode && <div className="selection-actions">
+      {([false, true] as const).map(side => <button type="button" key={String(side)} disabled={busy}
+        aria-pressed={inSidebar === side}
+        onClick={() => {
+          if (inSidebar === side) return;
+          const next = side
+            ? [...sideList, target.id]
+            : sideList.filter(id => id !== target.id);
+          patch({ sidebar_sections: next });
+        }}>{t(side ? 'col.sidebarLane' : 'col.mainLane')}</button>)}
+    </div>}
     <div className="column-options">
       {([1, 2] as const).map(num => <button type="button" key={num}
         disabled={locked || busy} aria-pressed={paired === (num === 2)}

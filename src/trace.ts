@@ -98,7 +98,10 @@ export async function documentUses(root: string, slug?: string) {
 
 // Explicit local audit only. Never rewrite the text, attribution or saved fingerprint.
 export async function trace(root: string, slug?: string) {
-  const uses = await documentUses(root, slug);
+  return auditClaims(root, await documentUses(root, slug), slug);
+}
+
+export async function auditClaims(root: string, uses: Use[] = [], slug?: string) {
   const { result: { links, facts } } = await withIndex(root, false, db => graph(db, uses, slug !== undefined));
   const review: { location: string; reason: string }[] = [];
   const conflicts = new Set<string>();

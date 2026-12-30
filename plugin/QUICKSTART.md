@@ -1,5 +1,13 @@
 # FolioMCP · Local agent quickstart
 
+## 只做经历访谈
+
+将 [folio-guided-interview](skills/folio-guided-interview/SKILL.md) 所在的整个目录复制到宿主的技能目录。Codex 项目使用 `.agents/skills/folio-guided-interview/SKILL.md`。无需 Server 或 Typst。`folio-mcp install --workspace <vault_dir>`会安装两个 Skill。
+
+试说「用 $folio-guided-interview 帮我从一次项目延期里找出我的贡献，跳过调研，只在对话中给我 Markdown 摘要。」也可单独要求岗位调研，确认范围和保存位置后再查。
+
+## 完整安装
+
 用自己的经历写简历，可按仓库中的 `docs/FIRST-DRAFT.md` 把材料与岗位说明交给助手，最后在 Studio 审阅定稿。下文用合成资料演示源码打包与接入。已有四卡体验包可直接[试用](START.md)。
 
 需要 Node.js 22.22+、pnpm。先用仓库的锁文件安装依赖，并用 `pnpm pack` 打出同一版本的包。在新的空目录创建独立 `package.json`（如 `{"name":"folio-demo","private":true}`），再运行 `pnpm add --ignore-workspace "<本机打包得到的 .tgz 路径>"`，不要在用户主目录安装。只检查资料时不需要 Typst；如需离线排版，先设置 `FOLIO_TYPST_BIN` 指向本机可执行文件，否则首次排版可能下载固定版本。
@@ -55,7 +63,7 @@ pnpm exec folio-mcp search .\demo-vault --card proj-tidal.md
 | `deepseek` | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.md) 的 `dsh-mcp-client` YAML 条目 |
 | `workbuddy` | [WorkBuddy](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector) 的个人连接器配置参考，不是市场上架包 |
 
-配置示例不代表逐一完成了宿主内验收。重载服务后，试着对助手说：「用 `folio_inspect` 查看例子，调用 `folio_render` 预览 coastal-data-engineer，不要改写或导出。」如果宿主不显示交互界面，在同一台机器的浏览器打开返回的 `preview_url`。不要分享带访问凭据的链接。用户目录、包或资料库移动后请重新生成配置。
+配置示例不代表逐一完成了宿主内验收。重载服务后，试着对助手说：「用 `folio_inspect` 查看例子，调用 `folio_render` 预览 coastal-data-engineer，不要改写或导出。」支持 MCP Apps 的宿主从 `folio_render` 的工具结果打开 Studio。`preview_url` 是浏览器入口，仅在 Studio 服务运行期间有效。若 Codex 侧栏浏览器连本地地址超时，确认 Studio 进程仍在运行，并通过宿主允许的方式在浏览器所在的主机启动 `studio`。助手可加 `--json` 获取 URL 和连接方式。看到选定版本的预览后再调整布局。不要分享带访问凭据的链接。用户目录、包或资料库移动后请重新生成配置。
 
 **只有终端：** 让助手阅读 [SKILL.md](SKILL.md)，通过 `pnpm exec folio-mcp` 调用以下命令。前两条只查看资料；`render` 检查实际页数，不生成归档。最后一条只在你确认定稿后运行。
 

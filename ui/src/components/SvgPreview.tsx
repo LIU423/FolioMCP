@@ -6,7 +6,7 @@ import { useT } from '../i18n.js';
 import type { Key } from '../i18n.js';
 
 type Props = {
-  pages: string[];
+  pages?: string[];
   revision: number;
   roleRegions?: RoleRegion[];
   regions?: PreviewRegion[];
@@ -28,6 +28,8 @@ export function SvgPreview({
   const { t } = useT();
   const [zoom, setZoom] = useState<number | null>(null);
   const [images, setImages] = useState<{ urls: string[]; revision: number }>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [page, setPage] = useState(1);
   const [hovered, setHovered] = useState<string>();
   const [focused, setFocused] = useState<string>();
@@ -49,7 +51,14 @@ export function SvgPreview({
 
   const previous = useRef<string[]>([]);
   useEffect(() => {
-    const urls = pages.map((source) => URL.createObjectURL(new Blob([source], { type: 'image/svg+xml' })));
+    if (!pages) return;
+    setFailed(pages.length === 0);
+    if (pages.length === 0) return;
+    // Keep SVG in an image context. Embedded hosts may allow data images but block blob URLs.
+    const embedded = window.parent !== window;
+    const urls = pages.map((source) => embedded
+      ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`
+      : URL.createObjectURL(new Blob([source], { type: 'image/svg+xml' })));
     let cancelled = false;
     void Promise.all(urls.map((url) => {
       const img = new Image();
@@ -63,12 +72,13 @@ export function SvgPreview({
       setPage((value) => Math.min(value, Math.max(1, urls.length)));
     }, () => {
       for (const url of urls) URL.revokeObjectURL(url);
+      if (!cancelled) setFailed(true);
     });
     return () => {
       cancelled = true;
       if (previous.current !== urls) for (const url of urls) URL.revokeObjectURL(url);
     };
-  }, [pages, revision]);
+  }, [pages, revision, attempt]);
   useEffect(() => () => { for (const url of previous.current) URL.revokeObjectURL(url); }, []);
 
   const synced = images?.revision === revision;
@@ -113,7 +123,7 @@ export function SvgPreview({
   return <main className="canvas" tabIndex={-1} aria-label={t('preview.label')}>
     <div className="preview-bar">
       <div className="page-nav">
-        <button aria-label={t('preview.prev')} disabled={page <= 1} onClick={() => go(page - 1)}>‹</button>
+        <button aria-label={t('preview.prev')} disabled={!images || page <= 1} onClick={() => go(page - 1)}>‹</button>
         <span>{images ? `${page} / ${images.urls.length}` : t('preview.idle')}</span>
         <button aria-label={t('preview.next')} disabled={!images || page >= images.urls.length} onClick={() => go(page + 1)}>›</button>
       </div>
@@ -123,6 +133,10 @@ export function SvgPreview({
         <button aria-label={t('preview.zoomIn')} onClick={() => setZoom(Math.min(200, (zoom ?? 100) + 10))}>+</button>
       </div>
     </div>
+    {failed && <div className="message error" role="alert">
+      <span>{t('preview.loadFailed')}</span>
+      {Boolean(pages?.length) && <button onClick={() => setAttempt(value => value + 1)}>{t('preview.retry')}</button>}
+    </div>}
     {activeRoles && <p id="preview-keys-hint" className="sr-only">{t('preview.keys')}</p>}
     <div className="sheets" ref={sheets} data-preview-revision={images?.revision}
       aria-describedby={activeRoles ? 'preview-keys-hint' : undefined}

@@ -3,6 +3,7 @@ import type { Evidence } from '../../../src/schema.js';
 import { useT } from '../i18n.js';
 import { linkedSources } from './tags.js';
 import { Icon } from './common.js';
+import { CapabilityEvidence } from './Capabilities.js';
 
 type Props = {
   tag: string; rows: LibraryCard[]; raw: string[];
@@ -36,5 +37,28 @@ export function TagMap({ tag, rows, raw, select, evidence, close }: Props) {
       </li>;
     })}</ul>
     {!rows.length && <p className="empty">{t('lib.noCardsInFilter')}</p>}
+  </div>;
+}
+
+export function CapabilityMap({ rows, select, openSource, close }: {
+  rows: LibraryCard[]; select(row: LibraryCard): void;
+  openSource(file: string, claim: string): void; close(): void;
+}) {
+  const { t } = useT();
+  return <div className="paper tag-map capability-map">
+    <div className="row wrap"><h2>{t('cap.map')}</h2>
+      <button className="push outline" onClick={close}>{t('lib.backList')}</button>
+    </div>
+    {!rows.length && <p className="empty">{t('lib.noCardsInFilter')}</p>}
+    <ul>{rows.map(row => <li key={row.file}>
+      <button className="card-node" onClick={() => select(row)}>
+        <Icon name="skill_group" />{row.title}
+      </button>
+      {row.issue ? <small className="warn">{row.issue}</small> :
+        !row.card?.claims?.length ? <small>{t('lib.noFacts')}</small> :
+        <ul>{row.card.claims.map(fact => <li key={fact.id} data-capability={fact.id}>
+          <CapabilityEvidence graph card={row.card!.id} fact={fact} openSource={openSource} />
+        </li>)}</ul>}
+    </li>)}</ul>
   </div>;
 }

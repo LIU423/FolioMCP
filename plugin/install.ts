@@ -34,6 +34,7 @@ export async function installCodex(workspace: string, entry: string) {
   const [codex, ...launcher] = await codexCommand();
   const args = ['mcp', 'add', 'folio', '--env', 'FOLIO_ACTOR=codex'];
   if (process.env.FOLIO_TYPST_BIN) args.push('--env', `FOLIO_TYPST_BIN=${process.env.FOLIO_TYPST_BIN}`);
+  const interview = await readFile(fileURLToPath(new URL('../plugin/skills/folio-guided-interview/SKILL.md', import.meta.url)), 'utf8');
   const skill = await readFile(fileURLToPath(new URL('../plugin/SKILL.md', import.meta.url)), 'utf8');
   try {
     await exec(codex, [...launcher, ...args, '--', process.execPath, entry, 'serve', workspace], { windowsHide: true });
@@ -43,6 +44,7 @@ export async function installCodex(workspace: string, entry: string) {
     throw new Error(failure.stderr?.trim() || failure.message);
   }
   const path = join(workspace, '.agents', 'skills', 'folio', 'SKILL.md');
+  await atomicWrite(join(workspace, '.agents', 'skills', 'folio-guided-interview', 'SKILL.md'), interview);
   await atomicWrite(path, skill);
   return path;
 }

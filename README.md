@@ -38,12 +38,20 @@
 打开支持本机命令和 MCP 的桌面 AI 助手（如 Codex、Claude Code、Antigravity、WorkBuddy 等），**直接复制下面这段话发给它**，即可完成安装、建库、接入并引导你上传个人材料开始写简历（其他安装方式见[安装指南](docs/INSTALL.md#install)）：
 
 > 帮我安装并配置 FolioMCP（`@liu423/folio-mcp`），带我开始制作简历：
-> 1. 先检查我的 Node.js 版本（需 22.22 以上，推荐 Node 24），通过 npm 安装 `@liu423/folio-mcp`（如暂无法联网安装，请说明后改用便携压缩包或当前源码构建）。
+> 1. 检查 Node.js（22.22+，推荐 24），按[源码安装说明](docs/INSTALL.md#source)构建当前仓库。下文的 `folio-mcp` 在源码目录用 `node dist/index.js` 代替。请勿假定 npm 或便携版已包含这些更新。
 > 2. 问我想把个人资料库建在哪个独立文件夹，确认后运行 `folio-mcp init <目录>` 初始化空库。
 > 3. 运行 `folio-mcp connect <目录> <当前宿主名>` 生成 MCP 配置，先给我看确认后再接入，不覆盖已有配置。
 > 4. 接通后打开 Library，并用简洁的话告诉我第一步怎么上传我的经历资料（PDF / DOCX 或文字）和目标岗位说明，随后帮我按岗位选材写一页简历，区分个人与团队贡献，实测页数并交给我审阅后再导出。
 
 已有资料库准备投递新岗位时，直接附上岗位说明告诉它你想突出的重点或补充意见即可。详见[首次使用与授权](docs/FIRST-DRAFT.md#with-agent)。
+
+### 引导式访谈
+
+在支持 Agent Skills 的助手中说「用 `$folio-guided-interview` 追问一次项目延期，跳过调研，在对话里给我 Markdown 摘要」。独立使用无需 Vault。接入后，用 `folio_interview` 按 ID 续谈，在 Library 的能力图中从能力追溯到事实和经历。保存进度、写入事实、修改指定版本和导出分别授权。
+
+在 Studio 选中一句话，发送访谈上下文，宿主不支持上下文更新时复制提示词。
+
+在 Codex 中，确认允许注册本地服务后，运行 `folio-mcp install --workspace <vault_dir>` 安装两个 Skill。其他宿主按安装说明另装 Skill。 [安装](docs/INSTALL.md#guided-interview) · [合成示例](docs/guided-interview-verification.md)
 
 <a name="manual"></a>
 
@@ -52,6 +60,10 @@
 不想连接 AI？打开 Library 导入 PDF 或 DOCX，自己核对事实、选材写稿，再到 Studio 排版即可。详见[手动建库步骤](docs/FIRST-DRAFT.md#by-hand)。
 
 ### 在 Studio 自由定制并定稿
+
+让助手用目标版本的 `slug` 调用 `folio_render`。支持 MCP Apps 的宿主可直接内嵌 Studio。普通客户端可在服务运行期间用同机浏览器打开返回的 `preview_url`。手动编辑或需要独立窗口时，运行 `folio-mcp library <vault_dir>` 或 `folio-mcp studio <vault_dir> <slug>`，保持进程运行。 追加 `--json` 可获取地址和连接信息。
+
+展开 Swiss 简历预设，试用 Poppins 字体组合、一页紧致版或左侧栏。可调整页边标题宽度，或单独设置侧栏字体和背景。
 
 对照原件核实数字和分工，在画布和大纲里直接改写句子、调整条目顺序，也能自由切换版式风格、开启或调整**栏目色带**、为标题与正文分别更换中英文字体、字号或单双栏。每次调整都会实时重新排版并显示实际页数：求职简历须恰好一页才能导出 PDF，学术 CV 可保留多页。
 
@@ -112,6 +124,7 @@
 <summary>排版与字体致谢</summary>
 
 - PDF 排版使用 [Typst](https://typst.app/)，助手连接使用 [Model Context Protocol](https://modelcontextprotocol.io/)。排版参考了 [Typst-CV-Resume](https://github.com/jxpeng98/Typst-CV-Resume) 的单双栏组织方式及 [RenderCV](https://github.com/rendercv/rendercv) 的文档与简历层级。
+- Swiss 英文版式参考了 [ADA Swiss 简历模板](https://github.com/alfajrd/ada-application-templates) 的页边章节网格。感谢 Antigravity 的早期英文排版调研，以及 [Indian Type Foundry](https://github.com/itfoundry/Poppins) 与 Adobe 的字体设计。
 - 推荐搭配的开源中 / 日文字体：[霞鹜文楷（LXGW WenKai）](https://github.com/lxgw/LxgwWenKai)、[霞鹜新晰黑（LXGW Neo XiHei）](https://github.com/lxgw/LxgwNeoXiHei)、[霞鹜新致宋（LXGW Neo ZhiSong）](https://github.com/lxgw/LxgwNeoZhiSong)、[霞鹜 975 黑（LXGW 975 Gothic）](https://github.com/lxgw/Lxgw975Gothic)、[Noto CJK（思源黑体 / 思源宋体 SC·TC·JP）](https://github.com/notofonts/noto-cjk) 及 [BIZ UD Gothic / Mincho](https://github.com/googlefonts/morisawa-biz-ud-gothic)。
 - 推荐搭配的开源西文字体：[Source Sans 3](https://github.com/adobe-fonts/source-sans)、[Source Serif 4](https://github.com/adobe-fonts/source-serif)、[IBM Plex Sans](https://github.com/IBM/plex) 及 [Inter](https://github.com/rsms/inter)。
 - 上述字体均为可选本机字体，由用户按需自行安装，未随本仓库、npm 包或便携包分发。

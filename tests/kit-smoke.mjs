@@ -85,6 +85,9 @@ try {
   const config = await get(['stdio']);
   assert.equal(readFileSync(note, 'utf8'), modified);
   assert.equal(config.command, process.execPath);
+  for (const file of ['plugin/SKILL.md', 'plugin/skills/folio-guided-interview/SKILL.md']) {
+    assert.equal(readFileSync(join(base, 'app', 'package', file), 'utf8'), readFileSync(file, 'utf8'));
+  }
   assert.deepEqual(config.args, [join(base, 'app', 'package', 'dist', 'index.js'), 'serve', demo]);
   for (const host of ['claude', 'workbuddy', 'antigravity'])
     assert.deepEqual((await get([host])).mcpServers.folio.args, config.args);

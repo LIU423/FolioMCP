@@ -143,3 +143,14 @@ test('editing a stable draft field is reversible and rejects stale content or un
   await expect(studio.patch(slug, {}, { owner, base: await version(), move: 'undo' })).rejects.toThrow(/outside/);
   expect(await readFile(file, 'utf8')).toBe(external);
 });
+
+test('switching a custom template to a built-in layout requires a stamp and can be undone', async () => {
+  const custom = (await readFile(layout(), 'utf8')).replace('industry-minimal', 'personal-custom');
+  await writeFile(layout(), custom);
+  await studio.refresh(slug);
+  expect(() => studio.patch(slug, { template: 'industry-minimal' })).toThrow(/stamp/);
+  const switched = await studio.patch(slug, { template: 'industry-minimal' }, { owner, base: await version() });
+  expect(switched.template).toBe('industry-minimal');
+  const restored = await studio.patch(slug, {}, { owner, base: await version(), move: 'undo' });
+  expect(restored.template).toBe('personal-custom');
+});

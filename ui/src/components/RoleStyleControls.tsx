@@ -19,7 +19,7 @@ export type EditorProps = {
     stamp?: string; save: (text: NonNullable<Edit['text']>) => void };
 };
 type Props = EditorProps & {
-  layout: VariantLayout; styles?: RoleStyles; regions?: RoleRegion[]; target?: RoleTarget; busy: boolean;
+  layout: VariantLayout; hasCjk: boolean; styles?: RoleStyles; regions?: RoleRegion[]; target?: RoleTarget; busy: boolean;
   choose: (role: Role) => void; patch: (delta: LayoutPatch, delay?: number) => void; back: () => void;
 };
 
@@ -29,7 +29,7 @@ const suggestions: Record<Locale, readonly string[]> = {
   'zh-Hans': cjkFaces.filter(f => !/ (TC|JP)$/.test(f)),
   'zh-Hant': ['Noto Sans TC', 'Noto Serif TC', 'LXGW WenKai', 'LXGW Neo XiHei Plus', 'LXGW Neo ZhiSong Plus', 'Noto Sans HK', 'Noto Serif HK', 'Microsoft JhengHei'],
   ja: ['Noto Sans JP', 'Noto Serif JP', 'BIZ UDPGothic', 'BIZ UDPMincho', 'IBM Plex Sans JP', 'Yu Gothic', 'Yu Mincho', 'Meiryo'],
-  en: ['Source Sans 3', 'Source Serif 4', 'IBM Plex Sans', 'Inter 18pt', 'Georgia', 'Cambria', 'Segoe UI', 'Calibri', 'Arial', 'Constantia', 'Times New Roman'],
+  en: ['Source Sans 3', 'Source Serif 4', 'Poppins', 'IBM Plex Sans', 'Inter 18pt', 'Georgia', 'Cambria', 'Segoe UI', 'Calibri', 'Arial', 'Constantia', 'Times New Roman'],
 };
 const fields = ['zh_hans', 'zh_hant', 'ja', 'en', 'latin', 'cjk', 'size_pt', 'latin_size_pt', 'cjk_size_pt'] as const;
 const cleared: RolePatch = { zh_hans: null, zh_hant: null, ja: null, en: null, latin: null, cjk: null, size_pt: null, latin_size_pt: null, cjk_size_pt: null };
@@ -38,7 +38,7 @@ const typing = 400;
 
 // Unsaved choices stay in a local overlay until the matching save renders, so a
 // language switch, a slow render or a stale response never shows older values.
-export function RoleStyleControls({ layout, styles, regions, target, busy, choose, patch, back, academic, editor, availableFonts }: Props) {
+export function RoleStyleControls({ layout, hasCjk, styles, regions, target, busy, choose, patch, back, academic, editor, availableFonts }: Props) {
   const { t, locale } = useT();
   const [draft, setDraft] = useState<Draft>({});
   const [typed, setTyped] = useState<Record<string, string>>({});
@@ -133,6 +133,10 @@ export function RoleStyleControls({ layout, styles, regions, target, busy, choos
   const editable = here?.node && !(academic && here.role === 'citation_label');
   const local = editor.draft;
   const conflict = local && (local.stamp !== editor.stamp || local.id !== here?.id || local.before !== here.label);
+  const primaryLocale: Locale = hasCjk ? locale : 'en';
+  const hasCjkFontOverride = Boolean(current('zh_hans') || current('zh_hant') || current('ja') || current('cjk'));
+  const visibleSizes = hasCjk ? sizes : sizes.filter(([key]) =>
+    key === 'size_pt' || current(key) !== undefined);
   return <section className="appearance role-style" id="role-style" aria-labelledby="role-style-title">
     <div className="role-head">
       <h2 id="role-style-title" tabIndex={-1}>{t('role.heading')}</h2>
@@ -163,19 +167,21 @@ export function RoleStyleControls({ layout, styles, regions, target, busy, choos
     </div> : here && <><p className="role-text">{here.label}</p><p>{t('edit.locked')}</p></>}
     {here?.url && linkable.test(here.url) && <a className="role-link" href={here.url} title={here.url} target="_blank" rel="noopener noreferrer">
       {t('role.link')} ↗</a>}
-    {facePicker(locale)}
-    <details className="other-fonts">
+    {facePicker(primaryLocale)}
+    {(hasCjk || hasCjkFontOverride) && <details className="other-fonts">
       <summary>{t('font.more')}</summary>
-      {locales.filter(code => code !== locale).map(facePicker)}
-    </details>
-    <label>{t('font.region')}
-      <select className="font-region" value={layout.cjk_region ?? 'zh-Hans'}
-        onChange={e => patch({ cjk_region: e.currentTarget.value as VariantLayout['cjk_region'] })}>
-        {locales.filter(code => code !== 'en').map(code => <option key={code} value={code}>{localeNames[code]}</option>)}
-      </select>
-    </label>
-    <p>{t('font.regionHelp')}</p>
-    {sizes.map(([key, label]) => {
+      {locales.filter(code => code !== primaryLocale).map(facePicker)}
+    </details>}
+    {hasCjk && <>
+      <label>{t('font.region')}
+        <select className="font-region" value={layout.cjk_region ?? 'zh-Hans'}
+          onChange={e => patch({ cjk_region: e.currentTarget.value as VariantLayout['cjk_region'] })}>
+          {locales.filter(code => code !== 'en').map(code => <option key={code} value={code}>{localeNames[code]}</option>)}
+        </select>
+      </label>
+      <p>{t('font.regionHelp')}</p>
+    </>}
+    {visibleSizes.map(([key, label]) => {
       const id = `${role}-${key}`;
       const raw = typed[id] ?? String(current(key) ?? '');
       const value = Number(raw);
@@ -200,12 +206,14 @@ export function RoleStyleControls({ layout, styles, regions, target, busy, choos
         {invalid && <small id={`${id}-error`} className="field-error" aria-live="polite">{t('role.invalid')}</small>}
       </label>;
     })}
-    {shown && <p className="role-size-result">{t(here ? 'role.here' : 'role.resolved',
-      { size: pt(shown.size_pt), latin: pt(shown.latin_size_pt), cjk: pt(shown.cjk_size_pt) })}</p>}
+    {shown && <p className="role-size-result">{hasCjk
+      ? t(here ? 'role.here' : 'role.resolved',
+        { size: pt(shown.size_pt), latin: pt(shown.latin_size_pt), cjk: pt(shown.cjk_size_pt) })
+      : t(here ? 'role.hereSingle' : 'role.resolvedSingle', { size: pt(shown.size_pt) })}</p>}
     {compact && <p>{t('role.compact')}</p>}
     {style && <ul className="role-fallbacks">
       {fallback(style.latin, style.latinFallback)}
-      {fallback(style.cjk, style.cjkFallback)}
+      {hasCjk && fallback(style.cjk, style.cjkFallback)}
     </ul>}
     <p>{count ? t('role.scope', { role: name, n: count }) : t('role.scopeNone', { role: name })}</p>
     <button type="button" disabled={!custom} onClick={reset}>{t('role.reset', { role: name })}</button>

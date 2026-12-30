@@ -4,8 +4,10 @@ import { RESOURCE_MIME_TYPE, registerAppResource, registerAppTool } from '@model
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { readStudioHtml, startBridge, studioUri } from './bridge-http.js';
+import { browserPreviewAccess, readStudioHtml, startBridge, studioUri } from './bridge-http.js';
 import { exportVariant } from './export.js';
+import { createInterviewHandler, interviewSchema } from './interview.js';
+import { createLibrary } from './library.js';
 import { extractRaw } from './raw-extract.js';
 import { searchCards, searchSchema } from './search.js';
 import { trace } from './trace.js';
@@ -22,7 +24,8 @@ export async function createFolioServer(workspace: string, onPreview?: (slug: st
   const server = new McpServer({ name: 'folio-mcp', version: '0.1.1' });
   const studio = createStudio(root, onPreview);
   await studio.ready;
-  const bridge = await startBridge(root, studio);
+  const library = createLibrary(root);
+  const bridge = await startBridge(root, studio, library);
 
   let cacheWrite = Promise.resolve();
   function remember(slug: string) {
@@ -50,9 +53,20 @@ export async function createFolioServer(workspace: string, onPreview?: (slug: st
     }
   }
 
+  // Validate slugs without repeating the regex in three discovery schemas.
+  const slugInput = z.string().refine(value => slugSchema.safeParse(value).success, 'Invalid slug');
+  const interview = createInterviewHandler(root);
+  server.registerTool('folio_interview', {
+    description: 'Consent required. Guided interview skill: progress, propose/apply facts, desk, research, capability Claim review.',
+    inputSchema: interviewSchema,
+  }, input => respond(async () => input.action === 'capability'
+    ? library.capability(input.changes?.op === 'review' ? { ...input.changes, consent: input.consent } : input.changes)
+    : input.action === 'desk' ? library.desk(input) : input.action === 'propose' || input.action === 'apply'
+    ? library.facts(input) : interview(input)));
+
   server.registerTool('folio_inspect', {
-    description: 'List cards and variants, search terms and filters, or trace a variant slug for stale fact references. Matches are not proof.',
-    inputSchema: { search: searchSchema.optional(), trace: slugSchema.optional() },
+    description: 'List cards/variants, search or trace stale references. Hits are not proof.',
+    inputSchema: { search: searchSchema.optional(), trace: slugInput.optional() },
   }, ({ search, trace: slug }) => respond(async () => {
     if (slug) {
       if (search) throw new Error('Choose trace or search, not both.');
@@ -70,22 +84,26 @@ export async function createFolioServer(workspace: string, onPreview?: (slug: st
     };
   }));
   server.registerTool('folio_extract_raw', {
-    description: 'Extract local PDF or DOCX text; pages are 1-based.',
+    description: 'Local PDF/DOCX text, pages from 1.',
     inputSchema: { file_path: z.string(), query: z.string().optional(), pages: z.string().optional() },
   }, ({ file_path, query, pages }) => respond(() => extractRaw(root, file_path, query, pages)));
   registerAppTool(server, 'folio_render', {
-    description: 'Render a variant and report pagination.',
-    inputSchema: { slug: slugSchema },
+    description: 'Render, paginate and open Studio.',
+    inputSchema: { slug: slugInput },
     _meta: { ui: { resourceUri: studioUri } },
   }, ({ slug }) => respond(async () => {
     const { preview, error } = await studio.refresh(slug);
     if (error || !preview) throw new Error(error ?? 'No preview');
     await remember(slug);
-    return { ...preview.telemetry, preview_url: bridge.url(slug) };
+    return {
+      ...preview.telemetry,
+      studio: { slug, resource_uri: studioUri, browser_fallback: browserPreviewAccess },
+      preview_url: bridge.url(slug),
+    };
   }));
   registerAppTool(server, 'folio_export', {
     description: 'Archive a PDF and its frozen source.',
-    inputSchema: { slug: slugSchema, jd_text: z.string().optional() },
+    inputSchema: { slug: slugInput, jd_text: z.string().optional() },
     _meta: { ui: { resourceUri: studioUri } },
   }, ({ slug, jd_text }) => respond(() => exportVariant(root, slug, jd_text)));
 

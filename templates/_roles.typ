@@ -16,16 +16,30 @@
   (change.at("latin_size_pt", default: base) * 1pt, change.at("cjk_size_pt", default: base) * 1pt)
 }
 
-#let part(role, node, body, url: none, compact: false) = {
+#let weight-num(value, fallback) = {
+  if value == "regular" { 400 } else if value == "medium" { 500 } else if value == "semibold" { 600 } else if value == "bold" { 700 } else { fallback }
+}
+
+#let part(role, node, body, url: none, compact: false, side: none) = {
   let ordinal = index.at(role + ":" + node, default: none)
   let change = settings.at(role, default: (:))
   let (latin, east) = scale(role, compact: compact)
+  let factor = if side != none { side.at("scale", default: 1.0) } else { 1.0 }
+  let latin = calc.max(7pt, latin * factor)
+  let east = calc.max(7pt, east * factor)
   let target = if ordinal == none { url } else {
     "https://folio.invalid/hit/" + str(ordinal) + if compact { "-compact" } else { "" }
   }
   let region = data.roles.at(role).at("regional", default: none)
-  set text(font: data.roles.at(role).fonts) if region != none or "latin" in change or "cjk" in change
+  let side-font = if side != none { side.at("font", default: none) } else { none }
+  let side-body-weight = if side != none and role not in ("section", "title", "citation_title", "name") {
+    weight-num(side.at("body_weight", default: none), none)
+  } else { none }
+  let role-fonts = data.roles.at(role).fonts
+  let use-fonts = if side-font != none { (side-font,) + role-fonts.filter(f => f != side-font) } else { role-fonts }
+  set text(font: use-fonts) if side-font != none or region != none or "latin" in change or "cjk" in change
   set text(size: latin)
+  set text(weight: side-body-weight) if side-body-weight != none
   let linked = if target == none { body } else { link(target, body) }
   if region != none {
     // Kana provides a Japanese signal. Shared Han-only runs need an explicit
@@ -43,22 +57,31 @@
 
 // An optional subtitle is never inferred by punctuation. Strong applies
 // only to the main title and does not style the subtitle or separator.
-#let entry-label(node, item, compact: false, publication: false, number: none) = {
+#let role-weight(role, fallback) = {
+  let weight = settings.at(role, default: (:)).at("weight", default: none)
+  weight-num(weight, fallback)
+}
+
+#let subtitle-label(node, item, side: none) = part("subtitle", node, text(fill: rgb("#3d4749"), inline(item.subtitle)), side: side)
+
+#let entry-label(node, item, compact: false, publication: false, number: none, subtitle: true, side: none) = {
   let url = if publication { item.publication.at("url", default: none) } else { item.at("url", default: none) }
   let role = if publication { "citation_title" } else { "title" }
   let label = inline(item.title)
   if number != none { label = [#number. #label] }
-  part(role, node, text(weight: "bold", label), url: url, compact: compact)
-  if "subtitle" in item {
-    part("subtitle", node, [ · #inline(item.subtitle)], compact: compact)
+  let fallback-weight = role-weight(role, "bold")
+  let w = if side != none { weight-num(side.at("title_weight", default: none), fallback-weight) } else { fallback-weight }
+  part(role, node, text(weight: w, label), url: url, compact: compact, side: side)
+  if subtitle and "subtitle" in item {
+    part("subtitle", node, [ · #inline(item.subtitle)], compact: compact, side: side)
   }
 }
 
-#let citation(node, ref, accent) = {
+#let citation(node, ref, accent, side: none) = {
   block(breakable: false, sticky: true, above: 0.62em, below: 0.64em, {
     set text(size: data.roles.citation_title.size_pt * 1pt, fill: rgb("#364747"))
     set par(leading: 0.54em)
-    part("citation_title", node, text(style: "italic", ref.title)) + h(0.45em) + part("citation_label", node, text(fill: accent, ref.label), url: ref.url)
+    part("citation_title", node, text(style: "italic", ref.title), side: side) + h(0.45em) + part("citation_label", node, text(fill: accent, ref.label), url: ref.url, side: side)
   })
 }
 

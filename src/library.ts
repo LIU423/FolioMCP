@@ -3,6 +3,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseDocument, stringify } from 'yaml';
 import { z } from 'zod';
+import { createCapabilities } from './capabilities.js';
+import { createDesk } from './interview-desk.js';
+import { factDiff, factRequest } from './fact-changes.js';
 import { parseCard } from './cards.js';
 import { createImporter, digest, localFolder, rawFiles, readMaterial } from './library-materials.js';
 import { CardFrontmatterSchema, ClaimSchema } from './schema.js';
@@ -135,20 +138,62 @@ export function createLibrary(root: string) {
       if (!card.raw_refs?.includes(source)) append('raw_refs', source);
     }
 
+    await persist(path, original, revision, doc, body, change.action === 'import' ? change.ticket : undefined);
+    return { file, added };
+  }
+
+  async function persist(path: string, original: string, revision: string, doc: ReturnType<typeof parseDocument>,
+    body: string, ticket?: string) {
     // Keep comment-bearing YAML nodes, the stable IDs, the original body and the file's newline style.
     const bom = original.startsWith('\uFEFF') ? '\uFEFF' : '';
     const text = (bom + '---\n' + doc.toString({ lineWidth: 0 }) + '---\n' + body)
       .replace(/\n/g, original.includes('\r\n') ? '\r\n' : '\n');
     parseCard(text);
     checkRevision(await readFile(path, 'utf8'), revision);
-    if (change.action === 'import') await importer.persist(change.ticket);
+    if (ticket) await importer.persist(ticket);
     checkRevision(await readFile(path, 'utf8'), revision);
     await atomicWrite(path, text);
-    return { file, added };
+    return digest(text);
+  }
+
+  async function facts(request: z.infer<typeof factRequest>) {
+    const { file, card, inspectReferences } = request.changes;
+    const folder = await localFolder(root, 'cards');
+    if (!(await cardFiles(root)).includes(file)) throw new Error('Unknown card file');
+    const path = join(folder, file);
+    const original = await readFile(path, 'utf8');
+    const current = parseCard(original);
+    if (!current || current.id !== card) throw new Error('Card ID mismatch');
+    const revision = digest(original);
+    const claims = current.claims ?? [];
+    const uses = inspectReferences ? await documentUses(root).catch(() => null) : null;
+    const results = factDiff(request, revision, claims, uses);
+    const writes = results.filter(item => item.status === 'written');
+    let savedRevision = revision;
+    if (writes.length) {
+      const { header, body } = cardParts(original);
+      const doc = parseDocument(header!, { prettyErrors: false });
+      if (!doc.has('claims')) doc.set('claims', []);
+      for (const { id, after } of writes) {
+        const index = claims.findIndex(c => c.id === id);
+        if (index === -1) doc.addIn(['claims'], after);
+        else for (const field of ['text', 'verification', 'interview_history'] as const)
+          doc.setIn(['claims', index, field], after![field]);
+      }
+      savedRevision = await persist(path, original, revision, doc, body);
+    }
+    return { file, card, revision, savedRevision, trackedReferencesChecked: uses !== null, results };
   }
 
   let queue = Promise.resolve();
+  function enqueue<T>(task: () => Promise<T>) {
+    const result = queue.then(task);
+    queue = result.then(() => {}, () => {});
+    return result;
+  }
   return {
+    ...createCapabilities(root, () => list(root)),
+    desk: createDesk(root, facts, enqueue),
     list: async () => {
       const rows = await list(root);
       const uses = await documentUses(root).catch(() => null);
@@ -159,9 +204,11 @@ export function createLibrary(root: string) {
     discard: importer.discard,
     async save(input: unknown) {
       const change = changes.parse(input);
-      const result = queue.then(() => apply(change));
-      queue = result.then(() => {}, () => {});
-      return result;
+      return enqueue(() => apply(change));
+    },
+    async facts(input: unknown) {
+      const request = factRequest.parse(input);
+      return enqueue(() => facts(request));
     },
   };
 }

@@ -68,7 +68,7 @@ try {
     ...server, env: { ...server.env, FOLIO_GRANITE_DIR: process.env.FOLIO_GRANITE_DIR ?? '' },
   }));
   assert.deepEqual((await client.listTools()).tools.map(t => t.name).sort(),
-    ['folio_export', 'folio_extract_raw', 'folio_inspect', 'folio_render']);
+    ['folio_export', 'folio_extract_raw', 'folio_inspect', 'folio_interview', 'folio_render']);
   const invoke = async (name: string, args = {}) => {
     const res = await client.callTool({ name, arguments: args });
     assert.ok(!res.isError);

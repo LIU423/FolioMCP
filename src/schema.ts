@@ -45,6 +45,10 @@ export const ClaimSchema = z.strictObject({
   verification: z.enum(['pending', 'user_confirmed', 'source_supported', 'conflicting', 'outdated', 'rejected'])
     .default('pending'),
   evidence: z.array(EvidenceSchema).optional(),
+  interview_history: z.array(z.strictObject({
+    change: RequiredText, action: z.enum(['add', 'refine', 'deny', 'conflict']),
+    actor: RequiredText, source: RequiredText, statement: RequiredText, basis: RequiredText, previous: RequiredText.optional(),
+  })).optional(),
   valid_until: z.iso.date().optional(),
 }).refine(({ verification, evidence }) => verification !== 'source_supported' || Boolean(evidence?.length), {
   path: ['evidence'], message: 'A source-supported claim needs at least one reference',
@@ -163,15 +167,33 @@ const points = z.number().min(6).max(48);
 const family = z.string().trim().min(1).max(128).regex(/^[^\x00-\x1f\x7f/\\:]+$/);
 export const RoleStyleSchema = z.strictObject({
   zh_hans: family, zh_hant: family, ja: family, en: family,
+  weight: z.enum(['semibold', 'bold']),
   latin: z.enum(latinFaces), cjk: z.enum(cjkFaces),
   size_pt: points, cjk_size_pt: points, latin_size_pt: points,
 });
 export const RoleKey = z.enum(textRoles);
 
+export const SidebarStyleSchema = z.strictObject({
+  background: z.union([z.literal('none'), z.string().regex(/^#[0-9a-fA-F]{6}$/)]).optional(),
+  font: family.optional(),
+  font_size_pt: z.number().min(7.5).max(11.5).optional(),
+  line_leading_em: z.number().min(0.45).max(0.85).optional(),
+  title_weight: z.enum(['regular', 'medium', 'semibold', 'bold']).optional(),
+  body_weight: z.enum(['regular', 'medium', 'semibold', 'bold']).optional(),
+  item_gap_pt: z.number().min(2).max(14).optional(),
+  bullet_gap_pt: z.number().min(0).max(8).optional(),
+});
+export type SidebarStyle = z.infer<typeof SidebarStyleSchema>;
+
 export const VariantLayoutSchema = z.strictObject({
   template: RequiredText,
   typography: z.partialRecord(RoleKey, RoleStyleSchema.partial()).optional(),
   cjk_region: z.enum(['zh-Hans', 'zh-Hant', 'ja']).optional(),
+  section_heading: z.enum(['above', 'margin', 'sidebar']).optional(),
+  margin_rail_mm: z.number().min(16).max(36).optional(),
+  sidebar_width_mm: z.number().min(42).max(74).optional(),
+  sidebar_sections: z.array(NodeKey).optional(),
+  sidebar_style: SidebarStyleSchema.optional(),
   header_layout: z.enum(['stacked', 'split']).optional(),
   section_band: z.union([z.literal('none'), z.string().regex(/^#[0-9a-fA-F]{6}$/)]).optional(),
   theme: z.union([

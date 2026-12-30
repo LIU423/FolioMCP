@@ -2,21 +2,39 @@ import { EventEmitter, once } from 'node:events';
 import { z } from 'zod';
 import { stringify } from 'yaml';
 import { draftSource, saveDraftText, textEditSchema, type TextSnapshot } from './studio-text.js';
-import { textRoles } from './design.js';
-import { VariantLayoutSchema, RoleKey, RoleStyleSchema, type VariantLayout } from './schema.js';
+import { builtInTemplates, textRoles } from './design.js';
+import { VariantLayoutSchema, RoleKey, RoleStyleSchema, SidebarStyleSchema, type VariantLayout } from './schema.js';
 import { compilePreview, readVariant } from './typst.js';
 import { layoutDigest, layoutStamp, listVariants, saveLayout, watchWorkspace } from './workspace.js';
 
 export const slugSchema = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/);
-const { zh_hans, zh_hant, ja, en, latin, cjk, size_pt, latin_size_pt, cjk_size_pt } = RoleStyleSchema.shape;
+const { zh_hans, zh_hant, ja, en, latin, cjk, size_pt, latin_size_pt, cjk_size_pt, weight } = RoleStyleSchema.shape;
 const rolePatch = z.strictObject({
+  weight: weight.nullable(),
   zh_hans: zh_hans.nullable(), zh_hant: zh_hant.nullable(), ja: ja.nullable(), en: en.nullable(),
   latin: latin.nullable(), cjk: cjk.nullable(), size_pt: size_pt.nullable(),
   latin_size_pt: latin_size_pt.nullable(), cjk_size_pt: cjk_size_pt.nullable(),
 }).partial();
+const { background, font, font_size_pt: sideFontSize, line_leading_em: sideLeading, title_weight, body_weight, item_gap_pt: sideItemGap, bullet_gap_pt: sideBulletGap } = SidebarStyleSchema.shape;
+const sidebarStylePatch = z.strictObject({
+  background: background.nullable(), font: font.nullable(),
+  font_size_pt: sideFontSize.nullable(), line_leading_em: sideLeading.nullable(),
+  title_weight: title_weight.nullable(), body_weight: body_weight.nullable(),
+  item_gap_pt: sideItemGap.nullable(), bullet_gap_pt: sideBulletGap.nullable(),
+}).partial();
 export const layoutPatchSchema = VariantLayoutSchema.omit({ template: true }).partial().extend({
+  template: z.enum(builtInTemplates).optional(),
   typography: z.partialRecord(RoleKey, rolePatch.nullable()).optional(),
+  sidebar_style: sidebarStylePatch.nullable().optional(),
 });
+
+function mergeSidebarStyle(prior: VariantLayout['sidebar_style'], patch: LayoutPatch['sidebar_style']) {
+  if (patch === undefined) return prior;
+  if (patch === null) return undefined;
+  const merged = { ...prior, ...patch };
+  const clean = Object.fromEntries(Object.entries(merged).filter(([, value]) => value != null));
+  return Object.keys(clean).length ? SidebarStyleSchema.parse(clean) : undefined;
+}
 
 function mergeTypography(prior: VariantLayout['typography'], patch: LayoutPatch['typography']) {
   if (!patch) return prior;
@@ -107,7 +125,10 @@ export function createStudio(root: string, onPreview?: (slug: string, result: Pr
     slugSchema.parse(slug);
     const update = layoutPatchSchema.parse(input);
     const edit = editSchema.optional().parse(editInput);
-    if (!edit && (update.typography || update.cjk_region || update.header_layout || update.section_band)) {
+    if (!edit && (update.template || update.typography || update.cjk_region || update.header_layout
+      || update.section_band || update.section_heading || update.margin_rail_mm !== undefined
+      || update.sidebar_width_mm !== undefined || update.sidebar_sections !== undefined
+      || update.sidebar_style !== undefined)) {
       throw new Error('Use the active Studio owner and base stamp for typography and header edits.');
     }
     const saving = saves.then(async () => {
@@ -140,6 +161,7 @@ export function createStudio(root: string, onPreview?: (slug: string, result: Pr
       const saved = await saveLayout(root, slug, restore && 'layout' in restore ? restore.layout : {
         ...layout, ...update, order,
         typography: mergeTypography(layout.typography, update.typography),
+        sidebar_style: mergeSidebarStyle(layout.sidebar_style, update.sidebar_style),
         ...(update.section_pairing && { section_pairing: { ...layout.section_pairing, ...update.section_pairing } }),
         ...(update.section_columns && { section_columns: { ...layout.section_columns, ...update.section_columns } }),
         visibility: { ...layout.visibility, ...update.visibility },

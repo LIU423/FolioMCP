@@ -124,6 +124,15 @@ describe('variant layout', () => {
     expect(VariantLayoutSchema.safeParse({ ...layout, visibility: { 'a/b/c/d': false } }).success).toBe(false);
     expect(VariantLayoutSchema.safeParse({ ...layout, order: { items: { projects: ['a/b'] } } }).success).toBe(false);
     expect(VariantLayoutSchema.safeParse({ ...layout, visibility: { 'removed/item/bullet': false } }).success).toBe(true);
+    expect(VariantLayoutSchema.safeParse({
+      ...layout, section_heading: 'sidebar', margin_rail_mm: 20, sidebar_width_mm: 54, sidebar_sections: ['education', 'skills'],
+      sidebar_style: { background: '#f1f5f4', font: 'Source Sans 3', font_size_pt: 9.2, line_leading_em: 0.52, title_weight: 'semibold', body_weight: 'regular', item_gap_pt: 5, bullet_gap_pt: 1.5 },
+    }).success).toBe(true);
+    expect(VariantLayoutSchema.safeParse({ ...layout, sidebar_style: { font_size_pt: 6 } }).success).toBe(false);
+    expect(VariantLayoutSchema.safeParse({ ...layout, sidebar_style: { background: 'red' } }).success).toBe(false);
+    expect(VariantLayoutSchema.safeParse({ ...layout, margin_rail_mm: 12 }).success).toBe(false);
+    expect(VariantLayoutSchema.safeParse({ ...layout, sidebar_width_mm: 80 }).success).toBe(false);
+    expect(VariantLayoutSchema.safeParse({ ...layout, sidebar_sections: ['a/b'] }).success).toBe(false);
   });
 
   test('orders known siblings once and appends the remainder in content order', () => {

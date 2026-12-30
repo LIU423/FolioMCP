@@ -7,7 +7,11 @@ description: Builds and revises local FolioMCP résumés and academic CVs. Use w
 
 Local setup and client formats: `plugin/QUICKSTART.md` in the installed package. Use local stdio MCP when available. Otherwise, run the same installed `folio-mcp` CLI with a vault directory as the first argument after the command. Use `inspect`, `search`, `trace` and `extract` in place of the corresponding inspect and raw tools. Use `render <vault> <slug>` for pagination, `studio <vault> <slug>` for an interactive browser, and `export <vault> <slug>` only on request. CLI inspection has no remembered active slug. Use argument arrays, not shell-interpolated user text. Keep local access links private. Do not install host settings without approval.
 
-For a JD comparison or a restricted task, follow **Selected cards** below instead of listing the vault. Otherwise, call `folio_inspect` when starting Folio work. For “continue the last version”, use `last_active_variant`, then read its `variants/<slug>/content.yaml`. Ask which variant only when the workspace gives no unambiguous choice.
+For Studio interview context, Library handoffs, research briefs, private interview progress and scoped fact proposals or approvals, use folio-guided-interview directly without listing the Vault. For a JD comparison or a restricted task, follow **Selected cards** below instead of listing the vault. Otherwise, call `folio_inspect` when starting Folio work. For “continue the last version”, use `last_active_variant`, then read its `variants/<slug>/content.yaml`. Ask which variant only when the workspace gives no unambiguous choice.
+
+For experience discovery, contribution clarification or a new targeted résumé, use the sibling folio-guided-interview skill (../folio-guided-interview/SKILL.md from the installed skill, skills/folio-guided-interview/SKILL.md in the package). Preserve Selected cards limits and explicit requests to skip interviews or research. Return to the approved drafting scope after topic review. Skip this for layout edits and comparison-only tasks.
+
+For shared interview changes, use the guided skill's desk review protocol. Never treat a selected sentence, a progress grant or a card save as permission to rewrite a draft.
 
 Use local file tools to edit `profile.yaml`, `cards/*.md` and variant `content.yaml`. The workbench owns `layout.yaml`. Preserve stable section, item and bullet IDs when editing. For example, `projects/replay/b1` identifies a single bullet in the current variant.
 
@@ -23,7 +27,11 @@ Use the variant mode `industry_resume` or `academic_cv` and language `en` or `zh
 
 For a fact-backed bullet, record `fact_refs` with `card`, `claim` and `subject`. Before finalizing, call `folio_inspect` with `{"trace":"<slug>"}`. A missing, disputed, expired, stale or misattributed reference needs review, not an automatic rewrite. Use the local `trace` CLI for the full report; record a fingerprint only after explicit review. Never refresh fingerprints to silence alerts. Zero references means untracked, not verified.
 
-Call `folio_render` after saving. Use its loopback `preview_url` to open the workbench. For an industrial overflow, compress the wording at most once, then render again. Report the actual pages and any available overflow estimate. Leave further density, visibility and ordering changes to the workbench. Academic CVs may span multiple pages.
+Call `folio_render` after saving. To open Studio in an MCP Apps host, use the UI attached to that tool result. The returned `studio.resource_uri` identifies the MCP resource. Use `preview_url` as a browser fallback.
+
+Without MCP Apps, run `studio <vault> <slug> --json` for a browser URL and connection details. Start the command on the same host and network as the browser. Keep the process running and use the latest URL. A sandbox can let the CLI listen on loopback while blocking the desktop browser from reaching it. If that happens, use the host's permitted local launch path and verify that the browser shows the selected variant. A printed URL or successful render alone does not confirm that Studio opened.
+
+For an industrial overflow, compress the wording at most once, then render again. Report the actual pages and any available overflow estimate. Leave further density, visibility and ordering changes to the workbench. Academic CVs may span multiple pages.
 
 Call `folio_export` when the user asks to finalize. Use its returned paths and respect the one-page industrial export gate. Keep raw files, drafts, cache, preview payloads and exports local unless the user asks to share a specific item.
 

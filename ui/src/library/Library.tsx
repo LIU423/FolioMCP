@@ -8,9 +8,11 @@ import { Badge, expired, filterKeys, Icon, kindKey, needsReview, pubKey, roleKey
 import { CardEditor, ClaimEditor, EvidenceDialog } from './Editors.js';
 import { ImportDialog } from './ImportDialog.js';
 import { tagIndex } from './tags.js';
-import { TagMap } from './TagMap.js';
+import { InterviewDesk } from './InterviewDesk.js';
+import { CapabilityEvidence, PrivateAssessments } from './Capabilities.js';
+import { CapabilityMap, TagMap } from './TagMap.js';
 
-type Overlay = { kind: 'create' | 'edit' } | { kind: 'import'; created?: boolean } | { kind: 'claim'; fact?: Claim }
+type Overlay = { kind: 'desk' | 'research' | 'private' } | { kind: 'create' | 'edit' } | { kind: 'import'; created?: boolean } | { kind: 'claim'; fact?: Claim }
   | { kind: 'evidence'; evidence: Evidence };
 type View = { cards: LibraryCard[]; raw: string[]; uses?: { card: string; claim: string; slug: string }[] | null };
 const note = (row: LibraryCard) => row.body.replace(/^#[ \t]+.+$/m, '').trim();
@@ -30,10 +32,15 @@ export function Library({ switchView, locale, setLocale }: {
 }) {
   const { t } = useT();
   const [data, setData] = useState<View>({ cards: [], raw: [] });
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState('skill_group');
   const [tagsOpen, setTagsOpen] = useState(false);
   const [tag, setTag] = useState('');
   const [map, setMap] = useState(false);
+  const [libraryRevision, setLibraryRevision] = useState(0);
+  const mapTitle = filter === 'skill_group' ? 'cap.map' : 'lib.tagMapTitle';
+  function closeMap() {
+    setMap(false); setDetail(false);
+  }
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('default');
   const [file, setFile] = useState('');
@@ -43,6 +50,7 @@ export function Library({ switchView, locale, setLocale }: {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const article = useRef<HTMLElement>(null);
+  const [source, setSource] = useState<{ file: string; claim: string }>();
   const { cards, raw } = data;
   const index = useMemo(() => tagIndex(cards), [cards]);
   const active = index.get(tag);
@@ -67,6 +75,13 @@ export function Library({ switchView, locale, setLocale }: {
   function select(c: LibraryCard) {
     setMap(false); setFile(c.file); setDetail(true);
   }
+  function openSource(file: string, claim: string) {
+    choose('all');
+    setFile(file);
+    setDetail(true);
+    setSource({ file, claim });
+  }
+
   function chooseTag(next: string) {
     setMap(false); setTag(next); setTagsOpen(true);
     setFilter('all'); setQuery(''); setFile(''); setDetail(false);
@@ -79,7 +94,7 @@ export function Library({ switchView, locale, setLocale }: {
     setError(''); setOverlay(next);
   }
   function refresh(next: View) {
-    setData(next);
+    setData(next); setLibraryRevision(previous => previous + 1);
     if (tag && !tagIndex(next.cards).has(tag)) {
       setTag(''); setMap(false); setDetail(false);
     }
@@ -105,6 +120,13 @@ export function Library({ switchView, locale, setLocale }: {
     }
   }, [detail, map]);
   useEffect(() => { article.current?.scrollTo(0, 0); }, [row?.file, map]);
+  useEffect(() => {
+    if (!source || source.file !== row?.file) return;
+    const target = [...(article.current?.querySelectorAll<HTMLElement>('[data-claim]') ?? [])]
+      .find(node => node.dataset.claim === source.claim);
+    target?.focus();
+    setSource(undefined);
+  }, [row?.file, source]);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(''), 3500);
@@ -160,6 +182,7 @@ export function Library({ switchView, locale, setLocale }: {
           <Icon name="add" />{t('lib.import')}</button>
       </div>
     </header>
+    {overlay?.kind === 'private' && <PrivateAssessments close={() => open()} />}
     {!overlay && error && <div className="error" role="alert">{error}</div>}
     <main className={detail ? 'detail' : ''}>
       <aside aria-label={t('lib.categoriesAria')}>
@@ -172,9 +195,11 @@ export function Library({ switchView, locale, setLocale }: {
       <section aria-label={t('lib.listAria')}>
         <div className="tools">
           <div className="browse-tabs" role="group" aria-label={t('lib.browseAria')}>
-            <button aria-pressed={!tagsOpen} onClick={() => choose('all')}>{t('lib.tabCards')}</button>
+            <button aria-pressed={!tagsOpen && filter === 'all'} onClick={() => choose('all')}>{t('lib.tabCards')}</button>
             <button aria-pressed={tagsOpen} onClick={() => chooseTag(tag)}>{t('lib.tabTags', { n: index.size })}</button>
+            <button onClick={() => open({ kind: 'research' })}>{t('gi.research')}</button>
           </div>
+          <button className="link private-assessments" onClick={() => open({ kind: 'private' })}>{t('cap.private')}</button>
           {tagsOpen && <>
             {!index.size ? <small>{t('lib.noTags')}</small> :
               <div className="tag-filter" role="group" aria-label={t('lib.tagFilterAria')}>
@@ -186,6 +211,10 @@ export function Library({ switchView, locale, setLocale }: {
               setMap(!map); setDetail(!map);
             }}>{map ? t('lib.backList') : t('lib.viewTagMap')} · {t('lib.cardsCount', { n: rows.length })}</button>}
           </>}
+          {filter === 'skill_group' && <button className="outline tag-map-toggle" aria-pressed={map}
+            onClick={() => { setMap(!map); setDetail(!map); }}>
+            {map ? t('lib.backList') : t('cap.map')}
+          </button>}
           <div className="row"><h2 id="label">{tag || t(kindKey(filter))}</h2>
             {!tagsOpen && <select id="mobileFilters" aria-label={t('lib.filterAria')} value={filter} onChange={e => choose(e.target.value)}>
               {counts.map(({ k, count }) => <option key={k} value={k}>{t(kindKey(k))} ({count})</option>)}
@@ -213,11 +242,13 @@ export function Library({ switchView, locale, setLocale }: {
           </button>)}
         </div>
       </section>
-      <article id="detail" ref={article} aria-label={map ? t('lib.tagMapTitle') : t('lib.detailAria')}>
+      <article id="detail" ref={article} aria-label={map ? t(mapTitle) : t('lib.detailAria')}>
         <button id="back" onClick={() => { setMap(false); setDetail(false); }}><Icon name="back"/>{t('lib.backCards')}</button>
-        {map && active ? <TagMap tag={tag} rows={rows} raw={raw} select={select}
+        {map && filter === 'skill_group' ? <CapabilityMap key={libraryRevision}
+          rows={rows} select={select} openSource={openSource} close={closeMap} /> :
+        map && active ? <TagMap tag={tag} rows={rows} raw={raw} select={select}
           evidence={evidence => open({ kind: 'evidence', evidence })}
-          close={() => { setMap(false); setDetail(false); }} /> :
+          close={closeMap} /> :
         !row ? <div className="empty">{t('lib.selectCard')}</div> : <div className="paper">
           <div className="row cardmeta"><span className="sub"><Icon name={card?.type ?? 'book'}/>{title(row)}</span>
             <span className="sub">{card?.date}</span>
@@ -227,6 +258,7 @@ export function Library({ switchView, locale, setLocale }: {
             </>}
           </div>
           <h1>{row.title}</h1>
+          {card && !row.issue && <button className="outline" onClick={() => open({ kind: 'desk' })}>{t('gi.interview')}</button>}
           {row.issue ? <div role="alert" className="error">{row.file} · {row.issue}</div> :
             !card && <p className="warn">{t('lib.plainNoteWarn')}</p>}
           {card?.type === 'publication' && <p>{card.authors.join(', ')} · {t(pubKey(card.status))} {card.venue}</p>}
@@ -237,13 +269,15 @@ export function Library({ switchView, locale, setLocale }: {
             <h3>{t('lib.factsHeading')} <small>{t('lib.factsCount', { n: card.claims?.length ?? 0 })}</small>
               <button className="push link" onClick={() => open({ kind: 'claim' })}><Icon name="add"/>{t('lib.addFact')}</button></h3>
             {!card.claims?.length && <p className="sub">{t('lib.noFacts')}</p>}
-            {card.claims?.map(f => <div className="fact" key={f.id}>
+            {card.claims?.map(f => <div className="fact" key={f.id} data-claim={f.id} tabIndex={-1}>
               <div className="row"><Badge value={f.verification}/><span className="sub">{t(roleKey(f.subject))}</span>
                 <button className="push outline" onClick={() => open({ kind: 'claim', fact: f })}>
                   {needsReview(f) ? t('lib.reviewRole') : t('lib.modify')}<Icon name="arrow" size={13}/></button></div>
               {f.valid_until && <small className={expired(f) ? 'warn' : 'sub'}>
                 {expired(f) ? t('lib.expiredWarn') : t('lib.validUntil')} · {f.valid_until} UTC</small>}
               <p>{f.text}</p>
+              {card.type === 'skill_group' && <CapabilityEvidence key={JSON.stringify([libraryRevision, row.revision, f.id])}
+                card={card.id} fact={f} openSource={openSource} />}
               {data.uses === null ? <small className="warn">{t('lib.usesUnavailable')}</small> :
                 data.uses?.some(u => u.card === card.id && u.claim === f.id) &&
                   <small className="sub">{t('lib.usedIn', { slugs: [...new Set(data.uses
@@ -259,6 +293,8 @@ export function Library({ switchView, locale, setLocale }: {
         </div>}
       </article>
     </main>
+    {(overlay?.kind === 'research' || overlay?.kind === 'desk') &&
+      <InterviewDesk row={overlay.kind === 'desk' ? row : undefined} close={() => { setOverlay(undefined); void load(); }} />}
     {notice && <div id="toast" role="status">{notice}</div>}
     {overlay?.kind === 'create' && <CardEditor {...editor} />}
     {overlay?.kind === 'edit' && <CardEditor {...editor} row={row} />}
